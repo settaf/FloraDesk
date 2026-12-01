@@ -67,6 +67,7 @@
 
 
     <main>
+        
         <section class="grid_2_1fr">
             <div>
                 <div class="display_flex gray_color">
@@ -145,14 +146,16 @@
             <div class="grid_2_1_1_1fr" style="height: 50px;">
                 <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;" class="my-div">
                     <i class="ph ph-magnifying-glass siz_20_px"></i>
-                    <input type="text" name="search" id="" style="height: 100%;width: 100%;border-radius: 15px;" class="input border_0">
+                    <input type="text" name="search" id="SearchInput" style="height: 100%;width: 100%;border-radius: 15px;" class="input border_0" placeholder="recherche par nom et categorie de plantes ....">
                 </div>
                 <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;" class="my-div">
                     <i class="ph ph-list-dashes siz_20_px"></i>
-                    <select name="categories" id="SelectionProduct" style="height: 100%;width: 100%;border-radius: 10px;" class="input border_0"></select>
+                    <select name="categories" id="SelectionProduct" style="height: 100%;width: 100%;border-radius: 10px;" class="input border_0">
+                        <option value="All Categories">All categories</option>
+                    </select>
                 </div>
                 <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;" >
-                    <select name="sort" id="" style="height: 100%;width: 100%;border-radius: 10px;"  class="border_0">
+                    <select name="sort" id="sorts" style="height: 100%;width: 100%;border-radius: 10px;"  class="border_0">
                         <option value="Name: A-Z">Name: A-Z</option>
                         <option value="Prix :Decroissant">Prix :Decroissant</option>
                         <option value="Prix :Croissant">Prix :Croissant</option>

@@ -56,12 +56,13 @@ export function addCtegoriesToSelect(tab) {
         }
 
     })
-    SelectionProduct.innerHTML="";
+    
     tableau.forEach((item)=>{
         let option = document.createElement('option');
         option.value=item; 
         option.textContent=item;
         SelectionProduct.appendChild(option);
     })
+    
 
 }
