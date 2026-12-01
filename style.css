@@ -3,10 +3,10 @@
     font-family: 'Urbanist', sans-serif;
 }
 
-body{
+.body{
     display: grid;
     grid-template-columns: 350px 1fr;
-    
+    position: relative;
     height: 100vh;
     
     
@@ -14,9 +14,12 @@ body{
         "sidebar main"
     
 }
+.bodyAfterCloseAside{
+    display: block;
+}
 
 
-aside{
+.aside{
     grid-area: sidebar;
     background-color: rgb(27, 59, 43);
     height: 100vh;
@@ -27,7 +30,9 @@ aside{
     padding: 30px;
     
     
+    
 }
+
 main{
     grid-area: main;
     overflow-y:scroll;
@@ -37,6 +42,34 @@ main{
     flex-direction: column;
     gap: 50px;
     background-color: rgb(244, 238, 227);
+}
+
+.header1{
+     width: 95%;
+     border-radius: 30px;
+     height:100px;
+     padding: 10px;
+     background-color: rgb(27, 59, 43);
+     background-image: url(./assets/efa46ed4-4368-4a2b-8581-3f51f0ff1083.png);
+     background-position:center ;
+     display: flex;
+     align-items: center;
+     gap: 15px;
+     display: none;
+}
+
+.header2{
+     width: 95%;
+     border-radius: 30px;
+     height:100px;
+     padding: 10px;
+     background-color: rgb(27, 59, 43);
+     background-image: url(./assets/efa46ed4-4368-4a2b-8581-3f51f0ff1083.png);
+     background-position:center ;
+     display: flex;
+     align-items: center;
+     gap: 15px;
+     
 }
 
 .display_flex{
@@ -188,4 +221,74 @@ main{
     display: grid;
     grid-template-columns:1fr 1fr 1fr 1fr;
     gap: 15px;
+}
+
+ul li a {
+    text-decoration: none;
+    color: rgb(27, 59, 43);
+    font-size: 20px;
+}
+
+
+.hidden{
+    display: none;
+    
+
+}
+
+
+.form{
+    z-index:50;
+    position: absolute;
+    border: 1px solid;
+    right:5px ;
+    top: 0;
+    width: 40%;
+    background-color:rgb(244, 238, 227);
+    padding: 10px;
+    
+
+}
+.formNon{
+    z-index:50;
+    position: absolute;
+    border: 1px solid;
+    right:5px ;
+    top: 0;
+    width: 40%;
+    background-color:rgb(244, 238, 227);
+    padding: 10px;
+    display: none;
+    
+
+}
+.headerform{
+    width: 97%;
+     border-radius: 10px;
+     height:70px;
+     padding: 10px;
+     background-color: rgb(27, 59, 43);
+     background-image: url(./assets/efa46ed4-4368-4a2b-8581-3f51f0ff1083.png);
+     background-position:center ;
+     display: flex;
+     align-items: center;
+     gap: 15px;
+     
+     
+}
+
+
+.input{
+    height: 25px;
+    border-radius:15px ;
+}
+
+.buttonform{
+    height: 30px;
+    border-radius: 30px;
+    width: 150px;
+}
+
+.opcity{
+    opacity:0.3;
 }
