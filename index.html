@@ -1,38 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 
-    
+
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
     <link rel="stylesheet" href="./style.css">
 
 </head>
-<body>
-    <header>
-        <div>
 
-        </div>
-    </header>
+<body class="body">
 
 
-    <aside>
-        <div  style="width:100%">
+    <aside class="aside">
+        <div style="width:100%">
             <div class="display_flex_space_between " style="height: 50px;">
                 <div class="display_flex">
                     <div><i class="ph ph-leaf aside_icones"></i></div>
-                    <div style="font-size: 30px;font-weight: 900;" class="font_white">FLORA<span class="green500_fontColor">DESK</span></div>
+                    <div style="font-size: 30px;font-weight: 900;" class="font_white">FLORA<span
+                            class="green500_fontColor">DESK</span></div>
                 </div>
-                <button class="green900_bg border_0" ><i class="ph ph-caret-left aside_icones"></i></button>
+                <button class="green900_bg border_0" id="closeAside"><i
+                        class="ph ph-caret-left aside_icones"></i></button>
             </div>
             <div>
                 <p style="color: aqua;">ESPACE DE TRAVAIL</p>
                 <div class="links">
                     <i class="ph ph-list-dashes aside_icones"></i>
-                    <p >Tableau de bord</p>
+                    <p>Tableau de bord</p>
                 </div>
                 <div class="links">
                     <i class="ph ph-flower-tulip aside_icones"></i>
@@ -52,26 +51,63 @@
             <div class="green500_bg" style="padding: 15px;border-radius: 15px;">
                 <div><i class="ph ph-plant aside_icones"></i></div>
                 <h3 class="font_white">Un petit geste aujourd'hui, une belle récolte demain.</h2>
-                <p class="font_white">— FloraDesk</p>
+                    <p class="font_white">— FloraDesk</p>
             </div>
             <div class="display_flex">
-                <div style="height: 50px;width: 50px;border-radius: 50%;display:flex;justify-content: center;align-items: center;background-color: aqua;font-weight: 900;">FD</div>
-                <div >
+                <div
+                    style="height: 50px;width: 50px;border-radius: 50%;display:flex;justify-content: center;align-items: center;background-color: aqua;font-weight: 900;">
+                    FD</div>
+                <div>
                     <strong class="font_white">Équipe FloraDesk</strong>
                     <p class="p_margin_x font_white">Pépinière principale</p>
                 </div>
-                <button class="green900_bg border_0 " ><i class="ph ph-caret-down aside_icones"></i></button>
+                <button class="green900_bg border_0 "><i class="ph ph-caret-down aside_icones"></i></button>
             </div>
         </div>
     </aside>
 
 
     <main>
-        
+        <section id="header" class="header1">
+            <button id="openAside" style="background: transparent;border: 0;color: black;font-size: 40px;"><i
+                    class="ph ph-text-outdent"></i></button>
+            <img src="./assets/2d9a47ee-1189-410e-8974-3b1dff8c0d42.png" alt="" style="height: 100px;width: 20%;">
+
+            <div style="height: 50px;width: 1px;background-color: rgb(27, 59, 43);"></div>
+            <div
+                style="width: 15%;height: 50%;backdrop-filter: blur(20px);border: 1px solid aqua;border-radius: 20px;display: flex;padding: 10px;align-items: center;gap: 20px;">
+                <div style="font-size: 25px;color: rgb(27, 59, 43);"><i class="ph-fill ph-map-pin"></i></div>
+                <div>
+                    <strong style="color: rgb(27, 59, 43);">Casablanca</strong>
+                    <div style="display: flex;align-items: center;gap: 20px;">
+                        <strong style="color:  rgb(27, 59, 43);">24 °C</strong>
+                        <i class="ph-fill ph-cloud-sun" style="font-size: 20px;color: rgb(27, 59, 43);"></i>
+
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 50px;width: 1px;background-color: rgb(27, 59, 43);"></div>
+
+            <div>
+                <ul style="display: flex;gap: 25px;list-style-type: none;padding: 0;margin: 0;flex-wrap: wrap;">
+                    <li><a href="">Dashboard</a></li>
+                    <li><a href="">Inventaire</a></li>
+                    <li><a href="">Hestorique</a></li>
+                    <li><a href="">Settings</a></li>
+                </ul>
+            </div>
+
+        </section>
+
+
         <section class="grid_2_1fr">
             <div>
                 <div class="display_flex gray_color">
-                    <div style="background-color: #22C55E;border-radius: 50%;height: 16px;width: 16px;display: flex;justify-content: center;align-items: center;"><div style="background-color: #14532D;border-radius: 50%;height: 8px;width: 8px;"></div></div>
+                    <div
+                        style="background-color: #22C55E;border-radius: 50%;height: 16px;width: 16px;display: flex;justify-content: center;align-items: center;">
+                        <div style="background-color: #14532D;border-radius: 50%;height: 8px;width: 8px;"></div>
+                    </div>
                     Lundi 30 novembre 2026
                 </div>
                 <h1 class="p_margin_x">Bonjour, Équipe FloraDesk</h1>
@@ -87,7 +123,10 @@
                 <h2 class="p_margin_x">Indicateurs clés</h2>
             </div>
             <div class="display_flex gray_color">
-                <div style="background-color: #22C55E;border-radius: 50%;height: 10px;width: 10px;display: flex;justify-content: center;align-items: center;"><div style="background-color: #14532D;border-radius: 50%;height:5px; width:5px;"></div></div>
+                <div
+                    style="background-color: #22C55E;border-radius: 50%;height: 10px;width: 10px;display: flex;justify-content: center;align-items: center;">
+                    <div style="background-color: #14532D;border-radius: 50%;height:5px; width:5px;"></div>
+                </div>
                 Mis à jour à l'instant
 
             </div>
@@ -127,44 +166,53 @@
                     <p class="p_margin_x">estimation du stock actuel</p>
                 </div>
             </div>
-            
-            
+
+
         </section>
 
         <section class="display_flex_space_between">
-            <div >
+            <div>
                 <p class="gray_color">TOUTES VOS PLANTES, AU MÊME ENDROIT</p>
                 <h2>Notre inventaire (28)</h2>
             </div>
             <div class="gray_color">
                 Voir tout l'inventaire <i class="ph ph-arrow-right"></i>
             </div>
-            
+
         </section>
 
         <section class="flex_col">
             <div class="grid_2_1_1_1fr" style="height: 50px;">
-                <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;" class="my-div">
+                <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;"
+                    class="my-div">
                     <i class="ph ph-magnifying-glass siz_20_px"></i>
-                    <input type="text" name="search" id="SearchInput" style="height: 100%;width: 100%;border-radius: 15px;" class="input border_0" placeholder="recherche par nom et categorie de plantes ....">
+                    <input type="text" name="search" id="SearchInput"
+                        style="height: 100%;width: 100%;border-radius: 15px;" class="input border_0"
+                        placeholder="recherche par nom et categorie de plantes ....">
                 </div>
-                <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;" class="my-div">
+                <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;"
+                    class="my-div">
                     <i class="ph ph-list-dashes siz_20_px"></i>
-                    <select name="categories" id="SelectionProduct" style="height: 100%;width: 100%;border-radius: 10px;" class="input border_0">
+                    <select name="categories" id="SelectionProduct"
+                        style="height: 100%;width: 100%;border-radius: 10px;" class="input border_0">
                         <option value="All Categories">All categories</option>
                     </select>
                 </div>
-                <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;" >
-                    <select name="sort" id="sorts" style="height: 100%;width: 100%;border-radius: 10px;"  class="border_0">
+                <div
+                    style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;">
+                    <select name="sort" id="sorts" style="height: 100%;width: 100%;border-radius: 10px;"
+                        class="border_0">
                         <option value="Name: A-Z">Name: A-Z</option>
                         <option value="Prix :Decroissant">Prix :Decroissant</option>
                         <option value="Prix :Croissant">Prix :Croissant</option>
                         <option value="Stock">Stock</option>
                     </select>
                 </div>
-                <button style="background-color: #14532D;border-radius: 10px;color: aliceblue;font-weight: 800;font-size: 15px;">+ Ajouter une plante</button>
+                <button id="ajoutPlante"
+                    style="background-color: #14532D;border-radius: 10px;color: aliceblue;font-weight: 800;font-size: 15px;">+
+                    Ajouter une plante</button>
             </div>
-            <div id="cartContainer" class="grid_wrap" >
+            <div id="cartContainer" class="grid_wrap">
                 <!-- <div style="height: 350px;min-width: 50px;max-width:300px ;background-color: white; border-radius: 10px;" class="border">
                     <div style="width:100%;height:50%;position: relative;" >
                         <div style="width:100%;height:100%;">
@@ -200,8 +248,83 @@
         </section>
     </main>
 
+    <form action="" class="formNon" id="formAjoutPlante">
+        <section class="headerform">
+            <button id="openAside" style="background: transparent;border: 0;color: black;font-size: 40px;">
+                <i class="ph ph-x"></i>
+            </button>
+            <img src="./assets/2d9a47ee-1189-410e-8974-3b1dff8c0d42.png" alt="" style="height: 100px;width: 30%;">
+        </section>
+
+        <section class="display_flex_space_between" style="width: 100%;">
+            <div>
+                <h1>Ajouter une plante</h1>
+                <p>Ajoutez une nouvelle référence à votre inventaire.</p>
+            </div>
+            <div class=" display_flex"
+                style="height: 30px;padding: 5px; background-color: #e2e8f0;justify-content: center;border-radius: 20px; color: green;">
+                Nouvelle plante</div>
+        </section>
+        <section>
+            <h2>Informations générales</h2>
+            <div style="display: grid;grid-template-columns: 1fr 1fr;gap: 20px;">
+                <div style="display: flex;flex-direction: column;">
+                    <label for="">*Nom commun</label>
+                    <input type="text" name="name" class="input">
+                </div>
+
+                <div style="display: flex;flex-direction: column;">
+                    <label for="">*Nom scientifique</label>
+                    <input type="text" name="scientificName" class="input">
+                </div>
+
+                <div style="display: flex;flex-direction: column;">
+                    <label for="">*Catégorie</label>
+                    <select name="category" id="" class="input">
+                        <option value="">Choisir un categorie</option>
+                    </select>
+                </div>
+
+                <div style="display: flex;flex-direction: column;">
+                    <label for="">*exposition</label>
+                    <select name="exposition" id="" class="input">
+                        <option value="">Choisir un exposition</option>
+                    </select>
+                </div>
+
+                <div style="display: flex;flex-direction: column;">
+                    <label for="">*watering</label>
+                    <select name="watering" id="" class="input">
+                        <option value="">Choisir un watering</option>
+                    </select>
+                </div>
+
+                <div style="display: flex;flex-direction: column;">
+                    <label for="">*Quantité </label>
+                    <input type="text" name="quantity" class="input">
+                </div>
+
+                <div style="display: flex;flex-direction: column;">
+                    <label for="">*Prix unitaire (DH)</label>
+                    <input type="text" name="price" class="input">
+                </div>
+
+                <div style="display: flex;flex-direction: column;">
+                    <label for="">*Image URL</label>
+                    <input type="text" name="image" class="input">
+                </div>
+            </div>
+        </section>
+        <section style="height: 80px;"></section>
+        <section>
+            <button class="buttonform " style="color: red;border:1px solid red;font-size: 15px;">anuller</button>
+            <button class="buttonform" style="color: white;border:1px solid aqua;font-size: 15px;background-color: #14532D;">ajouter un plante</button>
+        </section>
+    </form>
+
 
     <script src="js/script.js" type="module"></script>
 
 </body>
+
 </html>
