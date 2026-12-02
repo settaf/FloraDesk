@@ -237,19 +237,23 @@ ul li a {
 }
 
 
+
+
+
 .form{
-    z-index:50;
-    position: absolute;
+    
+    
     border: 1px solid;
-    right:5px ;
-    top: 0;
+    
     width: 40%;
     background-color:rgb(244, 238, 227);
     padding: 10px;
+    text-align: end;
+    
     
 
 }
-.formNon{
+/* .formNon{
     z-index:50;
     position: absolute;
     border: 1px solid;
@@ -261,7 +265,41 @@ ul li a {
     display: none;
     
 
+} */
+
+.ajoutFormContainer{
+    z-index:50;
+    position: absolute;
+    display: flex;
+    justify-content: end;
+    right: 0;
+    left: 0;
+    height: 110vh;
+    padding: 30px;
+    /* background: transparent; */
+   background-color: rgba(17, 24, 39, 0.5);
+   backdrop-filter: blur(4px);
+    
+    
 }
+.ajoutFormContainerNon{
+    z-index:50;
+    position: absolute;
+    display: flex;
+    justify-content: end;
+    right: 0;
+    left: 0;
+    height: 110vh;
+    padding: 30px;
+    /* background: transparent; */
+   background-color: rgba(17, 24, 39, 0.5);
+   backdrop-filter: blur(4px);
+   display: none;
+}
+
+
+
+
 .headerform{
     width: 97%;
      border-radius: 10px;
@@ -291,4 +329,49 @@ ul li a {
 
 .opcity{
     opacity:0.3;
+}
+
+
+
+.formModifier{
+    
+    border: 1px solid;
+    width: 40%;
+    background-color:rgb(244, 238, 227);
+    padding: 10px;
+    
+    
+
+}
+
+.formmodifierContanairNon{
+    position: absolute;
+    z-index: 50;
+    right: 0;
+    left: 0;
+    height: 100vh;
+    display: flex;
+    padding: 30px;
+    /* background: transparent; */
+   background-color: rgba(17, 24, 39, 0.5);
+   backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    display: none;
+}
+
+.formmodifierContanair{
+    position: absolute;
+    z-index: 50;
+    right: 0;
+    left: 0;
+    height: 100vh;
+    display: flex;
+    padding: 30px;
+    /* background: transparent; */
+   background-color: rgba(17, 24, 39, 0.5);
+   backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    
 }

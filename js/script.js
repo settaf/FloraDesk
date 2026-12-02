@@ -1,7 +1,7 @@
 //partie de lexport
 
 import { bringDataForCards } from './api.js';
-import { afficherCartes, addCtegoriesToSelect } from './ui.js';
+import { afficherCartes, addCtegoriesToSelect, modifierCarte } from './ui.js';
 
 
 
@@ -20,20 +20,38 @@ const ajoutPlante = document.getElementById("ajoutPlante");
 const formAjoutPlante = document.getElementById("formAjoutPlante");
 const main = document.querySelector('main');
 
+const formAjoutPlanteContainer = document.getElementById("formAjoutPlanteContainer");
+export const formmodifierContanair = document.getElementById("formmodifierContanair");
+export const formModifier = document.getElementById("formModifier")
 
 
 
 
+//les variable entre la form
+let namePlant = document.getElementById("namePlant")
+let scientificName = document.getElementById("scientificName")
+let category = document.getElementById("categoryPlant")
+let exposition = document.getElementById("exposition")
+let watering = document.getElementById("watering")
+let quantity = document.getElementById("quantity")
+let price = document.getElementById("price")
+let image = document.getElementById("image")
+let imageDisplay = document.getElementById("imageDisplay")
 
 
+
+console.log(exposition)
 
 
 let data = [];
 
-//partie des functions
+
+
+
+//partie des functions de close open aside and close open header 
 
 closeAside.addEventListener('click', (e) => {
-            
+
 
     if (e.target.tagName == "BUTTON" || e.target.tagName == "I") {
         console.log(e.target)
@@ -56,72 +74,227 @@ openAside.addEventListener('click', (e) => {
 
 })
 
-ajoutPlante.addEventListener('click',()=>{
-    formAjoutPlante.className="form";
-    aside.className = "hidden ";
-    header.className = "header2"
-    bodi.className = "bodyAfterCloseAside";
-    main.classList.add("opcity")
+//open form
+ajoutPlante.addEventListener('click', () => {
+    formAjoutPlanteContainer.className = "ajoutFormContainer";
+    // aside.className = "hidden ";
+    // header.className = "header2"
+    // bodi.className = "bodyAfterCloseAside";
+    // main.classList.add("opcity")
+})
+//close form
+anullerForm.addEventListener('click', (e) => {
+    e.preventDefault();
+    formAjoutPlanteContainer.className = "ajoutFormContainerNon";
+})
+closeForm.addEventListener('click', (e) => {
+    e.preventDefault();
+    formAjoutPlanteContainer.className = "ajoutFormContainerNon";
 })
 
-//remplir les select dans le formulire
 
-function addExpositionToSelect(tab){
-    let exposition = formAjoutPlante.querySelector('select[name="exposition"]')
-    let tableau=[];
+
+
+
+
+
+
+
+//remplir les select dans le formulire ajouter
+
+function addExpositionToSelect(tab) {
+
+    let tableau = [];
     console.log(tab)
     tab.forEach(item => {
-        if(!tableau.includes(item.exposition)){
+        if (!tableau.includes(item.exposition)) {
             tableau.push(item.exposition)
         }
 
     })
-    tableau.forEach((item)=>{
+    tableau.forEach((item) => {
         let option = document.createElement('option');
-        option.value=item; 
-        option.textContent=item;
-        exposition.appendChild(option);
+        option.value = item;
+        option.textContent = item;
+        exposition.append(option);
     })
 }
 
-function addCategoryToSelect(tab){
-    let category = formAjoutPlante.querySelector('select[name="category"]')
-    let tableau=[];
+function addCategoryToSelect(tab) {
+
+    let tableau = [];
     console.log(tab)
     tab.forEach(item => {
-        if(!tableau.includes(item.category)){
+        if (!tableau.includes(item.category)) {
             tableau.push(item.category)
         }
 
     })
-    tableau.forEach((item)=>{
+    tableau.forEach((item) => {
         let option = document.createElement('option');
-        option.value=item; 
-        option.textContent=item;
-        category.appendChild(option);
+        option.value = item;
+        option.textContent = item;
+        category.append(option);
     })
 }
 
-function addWateringToSelect(tab){
-    let watering = formAjoutPlante.querySelector('select[name="watering"]')
-    let tableau=[];
+function addWateringToSelect(tab) {
+
+    let tableau = [];
     console.log(tab)
     tab.forEach(item => {
-        if(!tableau.includes(item.watering)){
+        if (!tableau.includes(item.watering)) {
             tableau.push(item.watering)
         }
 
     })
-    tableau.forEach((item)=>{
+    tableau.forEach((item) => {
         let option = document.createElement('option');
-        option.value=item; 
-        option.textContent=item;
+        option.value = item;
+        option.textContent = item;
         watering.appendChild(option);
     })
 }
 
 
 
+//remplir les select dans le formulire modifier
+
+function addExpositionToSelectModifier(tab) {
+
+    let tableau = [];
+    console.log(tab)
+    tab.forEach(item => {
+        if (!tableau.includes(item.exposition)) {
+            tableau.push(item.exposition)
+        }
+
+    })
+    tableau.forEach((item) => {
+        let option = document.createElement('option');
+        option.value = item;
+        option.textContent = item;
+        expositionModifier.append(option);
+    })
+}
+
+function addCategoryToSelectModifier(tab) {
+
+    let tableau = [];
+    console.log(tab)
+    tab.forEach(item => {
+        if (!tableau.includes(item.category)) {
+            tableau.push(item.category)
+        }
+
+    })
+    tableau.forEach((item) => {
+        let option = document.createElement('option');
+        option.value = item;
+        option.textContent = item;
+        categoryPlantmodifier.append(option);
+    })
+}
+
+function addWateringToSelectModifier(tab) {
+
+    let tableau = [];
+    console.log(tab)
+    tab.forEach(item => {
+        if (!tableau.includes(item.watering)) {
+            tableau.push(item.watering)
+        }
+
+    })
+    tableau.forEach((item) => {
+        let option = document.createElement('option');
+        option.value = item;
+        option.textContent = item;
+        wateringModifier.appendChild(option);
+    })
+}
+
+
+//verifier les champs dans le formilaire
+
+let span = document.createElement('span');
+span.style = "color:red"
+namePlant.addEventListener('input', () => {
+    if (namePlant.value.trim().length < 3) {
+        span.textContent = "entrer le nom plus de 3 characters"
+        namePlant.parentElement.append(span)
+    } else {
+        span.textContent = ""
+    }
+})
+
+scientificName.addEventListener('input', () => {
+    if (scientificName.value.trim().length < 3) {
+        span.textContent = "entrer le sientific nom plus de 3 characters"
+        scientificName.parentElement.append(span)
+    } else {
+        span.textContent = ""
+    }
+})
+
+price.addEventListener('input', () => {
+    if (price.value <= 0) {
+        span.textContent = "entrer un price nombre et plus de 0"
+        price.parentElement.append(span)
+    } else {
+        span.textContent = ""
+    }
+})
+
+quantity.addEventListener('input', () => {
+    if (quantity.value <= 0) {
+        span.textContent = "entrer un quantity nombre et plus de 0"
+        quantity.parentElement.append(span)
+    } else {
+        span.textContent = ""
+    }
+})
+
+category.addEventListener('change', () => {
+    if (category.value.length == 0) {
+        span.textContent = "choisir un chois first"
+        category.parentElement.append(span)
+    } else {
+        span.textContent = ""
+    }
+})
+
+exposition.addEventListener('change', () => {
+    if (exposition.value.length == 0) {
+        span.textContent = "choisir un chois first"
+        exposition.parentElement.append(span)
+    } else {
+        span.textContent = ""
+    }
+})
+
+watering.addEventListener('change', () => {
+    if (watering.value.length == 0) {
+        span.textContent = "choisir un chois first"
+        watering.parentElement.append(span)
+    } else {
+        span.textContent = ""
+    }
+})
+
+image.addEventListener('input', () => {
+    const regex = /^https?:\/\//i;
+    console.log(regex.test(image.value));
+    imageDisplay.innerHTML = ""
+    if (!regex.test(image.value)) {
+        span.textContent = "the URL is ancorect"
+        image.parentElement.append(span);
+
+    } else {
+        span.textContent = "";
+        imageDisplay.innerHTML = `<img src="${image.value}" alt="" style="height: 70%;width: 50%;border-radius: 30px;">`
+    }
+})
 
 
 
@@ -132,6 +305,8 @@ function addWateringToSelect(tab){
 
 
 
+
+// search && filter && sort
 
 function SearchParNmaeOrCategory(tab) {
 
@@ -200,20 +375,73 @@ function Sort(tab) {
 }
 
 
+//modifer
+function modifier(array) {
+    cartContainer.addEventListener('click', (e) => {
+        let tagNameClicked = e.target.tagName;
+        let textContentClicked = e.target.textContent;
+        let classes = e.target.className;
+        let parentdiv=e.target.closest('.buttonContainer');
+        let id = parentdiv.dataset.id;
+        console.log(id)
+        if ((tagNameClicked == "BUTTON" || tagNameClicked == "I") && classes.includes("modifier")) {
+            formmodifierContanair.className = "formmodifierContanair";
+            modifierCarte(array,id);
+
+
+        }
+    })
+
+}
+
+
+
+//supprimer
+function supprimer(array) {
+    cartContainer.addEventListener('click', (e) => {
+        let tagNameClicked = e.target.tagName;
+        let textContentClicked = e.target.textContent;
+        let classes = e.target.className;
+        let parentdiv=e.target.closest('.buttonContainer');
+        let id = parentdiv.dataset.id;
+        console.log(id)
+        if ((tagNameClicked == "BUTTON" || tagNameClicked == "I") && classes.includes("supprimer")) {
+            array=array.filter(item=> item.id != id);
+    
+            afficherCartes(array);
+
+
+        }
+    })
+
+}
+
+
+
 
 
 
 
 async function init() {
     data = await bringDataForCards();
-    
+
     afficherCartes(data.plants);
     addCtegoriesToSelect(data.plants);
     SearchParNmaeOrCategory(data.plants);
     selectParCategories(data.plants);
     Sort(data.plants);
+
+
     addExpositionToSelect(data.plants);
     addCategoryToSelect(data.plants);
-    addWateringToSelect(data.plants)
+    addWateringToSelect(data.plants);
+
+    addExpositionToSelectModifier(data.plants);
+    addCategoryToSelectModifier(data.plants);
+    addWateringToSelectModifier(data.plants);
+
+
+    modifier(data.plants) ;
+    supprimer(data.plants);
 }
 init();
