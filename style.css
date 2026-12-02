@@ -198,7 +198,7 @@ main{
 
 .grid_2_1_1_1fr{
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 4fr 2fr 2fr 2fr;
     gap: 15px;
 }
 
@@ -274,7 +274,7 @@ ul li a {
     justify-content: end;
     right: 0;
     left: 0;
-    height: 110vh;
+    height: 120vh;
     padding: 30px;
     /* background: transparent; */
    background-color: rgba(17, 24, 39, 0.5);

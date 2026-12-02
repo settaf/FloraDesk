@@ -217,81 +217,96 @@ function addWateringToSelectModifier(tab) {
 
 //verifier les champs dans le formilaire
 
-let span = document.createElement('span');
-span.style = "color:red"
+
+let spanname = document.createElement('span');
+spanname.style = "color:red"
 namePlant.addEventListener('input', () => {
-    if (namePlant.value.trim().length < 3) {
-        span.textContent = "entrer le nom plus de 3 characters"
-        namePlant.parentElement.append(span)
+    if (namePlant.value.trim().length <= 3) {
+        spanname.textContent = "entrer le nom plus de 3 characters"
+        namePlant.parentElement.append(spanname)
     } else {
-        span.textContent = ""
+        spanname.textContent = ""
     }
 })
 
+let spannameSc = document.createElement('span');
+spannameSc.style = "color:red"
 scientificName.addEventListener('input', () => {
-    if (scientificName.value.trim().length < 3) {
-        span.textContent = "entrer le sientific nom plus de 3 characters"
-        scientificName.parentElement.append(span)
+    if (scientificName.value.trim().length <= 3) {
+        spannameSc.textContent = "entrer le sientific nom plus de 3 characters"
+        scientificName.parentElement.append(spannameSc)
     } else {
-        span.textContent = ""
+        spannameSc.textContent = ""
     }
 })
 
+let spanPrice = document.createElement('span');
+spanPrice.style = "color:red"
 price.addEventListener('input', () => {
     if (price.value <= 0) {
-        span.textContent = "entrer un price nombre et plus de 0"
-        price.parentElement.append(span)
+        spanPrice.textContent = "entrer un price nombre et plus de 0"
+        price.parentElement.append(spanPrice)
     } else {
-        span.textContent = ""
+        spanPrice.textContent = ""
     }
 })
 
+let spanQuant = document.createElement('span');
+spanQuant.style = "color:red"
 quantity.addEventListener('input', () => {
     if (quantity.value <= 0) {
-        span.textContent = "entrer un quantity nombre et plus de 0"
-        quantity.parentElement.append(span)
+        spanQuant.textContent = "entrer un quantity nombre et plus de 0"
+        quantity.parentElement.append(spanQuant)
     } else {
-        span.textContent = ""
+        spanQuant.textContent = ""
     }
 })
 
+let spanCategory = document.createElement('span');
+spanCategory.style = "color:red"
 category.addEventListener('change', () => {
     if (category.value.length == 0) {
-        span.textContent = "choisir un chois first"
-        category.parentElement.append(span)
+        spanCategory.textContent = "choisir un chois first"
+        category.parentElement.append(spanCategory)
     } else {
-        span.textContent = ""
+        spanCategory.textContent = ""
     }
 })
 
+let spanExposition = document.createElement('span');
+spanExposition.style = "color:red"
 exposition.addEventListener('change', () => {
     if (exposition.value.length == 0) {
-        span.textContent = "choisir un chois first"
-        exposition.parentElement.append(span)
+        spanExposition.textContent = "choisir un chois first"
+        exposition.parentElement.append(spanExposition)
     } else {
-        span.textContent = ""
+        spanExposition.textContent = ""
     }
 })
 
+let spanWhatering = document.createElement('span');
+spanWhatering.style = "color:red"
 watering.addEventListener('change', () => {
     if (watering.value.length == 0) {
-        span.textContent = "choisir un chois first"
-        watering.parentElement.append(span)
+        spanWhatering.textContent = "choisir un chois first"
+        watering.parentElement.append(spanWhatering)
     } else {
-        span.textContent = ""
+        spanWhatering.textContent = ""
     }
 })
 
+let spanImage = document.createElement('span');
+spanImage.style = "color:red"
 image.addEventListener('input', () => {
     const regex = /^https?:\/\//i;
     console.log(regex.test(image.value));
     imageDisplay.innerHTML = ""
     if (!regex.test(image.value)) {
-        span.textContent = "the URL is ancorect"
-        image.parentElement.append(span);
+        spanImage.textContent = "the URL is ancorect"
+        image.parentElement.append(spanImage);
 
     } else {
-        span.textContent = "";
+        spanImage.textContent = "";
         imageDisplay.innerHTML = `<img src="${image.value}" alt="" style="height: 70%;width: 50%;border-radius: 30px;">`
     }
 })
