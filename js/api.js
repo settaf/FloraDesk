@@ -1,5 +1,4 @@
 
-
 export async function bringDataForCards(){
     let response = await fetch("./plants.json");
     if(!response.ok){

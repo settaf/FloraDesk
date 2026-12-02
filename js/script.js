@@ -216,7 +216,7 @@ function addWateringToSelectModifier(tab) {
 
 
 //verifier les champs dans le formilaire
-
+let nameisvalid = false;
 
 let spanname = document.createElement('span');
 spanname.style = "color:red"
@@ -224,10 +224,16 @@ namePlant.addEventListener('input', () => {
     if (namePlant.value.trim().length <= 3) {
         spanname.textContent = "entrer le nom plus de 3 characters"
         namePlant.parentElement.append(spanname)
+        nameisvalid = false;
+        console.log(nameisvalid)
     } else {
-        spanname.textContent = ""
+        spanname.textContent = "";
+        nameisvalid = true;
     }
 })
+console.log(nameisvalid)
+
+let SCnameisvalid = false;
 
 let spannameSc = document.createElement('span');
 spannameSc.style = "color:red"
@@ -235,21 +241,29 @@ scientificName.addEventListener('input', () => {
     if (scientificName.value.trim().length <= 3) {
         spannameSc.textContent = "entrer le sientific nom plus de 3 characters"
         scientificName.parentElement.append(spannameSc)
+        SCnameisvalid = false;
     } else {
-        spannameSc.textContent = ""
+        spannameSc.textContent = "";
+        SCnameisvalid = true;
     }
 })
+
+let priceisvalid = false;
 
 let spanPrice = document.createElement('span');
 spanPrice.style = "color:red"
 price.addEventListener('input', () => {
     if (price.value <= 0) {
         spanPrice.textContent = "entrer un price nombre et plus de 0"
-        price.parentElement.append(spanPrice)
+        price.parentElement.append(spanPrice);
+        priceisvalid = false;
     } else {
-        spanPrice.textContent = ""
+        spanPrice.textContent = "";
+        priceisvalid = true;
     }
 })
+
+let Quantityisvalid = false;
 
 let spanQuant = document.createElement('span');
 spanQuant.style = "color:red"
@@ -257,10 +271,14 @@ quantity.addEventListener('input', () => {
     if (quantity.value <= 0) {
         spanQuant.textContent = "entrer un quantity nombre et plus de 0"
         quantity.parentElement.append(spanQuant)
+        Quantityisvalid = false;
     } else {
         spanQuant.textContent = ""
+        Quantityisvalid = true;
     }
 })
+
+let Categorieisvalid = false;
 
 let spanCategory = document.createElement('span');
 spanCategory.style = "color:red"
@@ -268,32 +286,44 @@ category.addEventListener('change', () => {
     if (category.value.length == 0) {
         spanCategory.textContent = "choisir un chois first"
         category.parentElement.append(spanCategory)
+        Categorieisvalid = false;
     } else {
         spanCategory.textContent = ""
+        Categorieisvalid = true;
     }
 })
+
+let Expoisvalid = false;
 
 let spanExposition = document.createElement('span');
 spanExposition.style = "color:red"
 exposition.addEventListener('change', () => {
     if (exposition.value.length == 0) {
         spanExposition.textContent = "choisir un chois first"
-        exposition.parentElement.append(spanExposition)
+        exposition.parentElement.append(spanExposition);
+        Expoisvalid = false;
     } else {
         spanExposition.textContent = ""
+        Expoisvalid = true;
     }
 })
+
+let Whaterisvalid = false;
 
 let spanWhatering = document.createElement('span');
 spanWhatering.style = "color:red"
 watering.addEventListener('change', () => {
     if (watering.value.length == 0) {
         spanWhatering.textContent = "choisir un chois first"
-        watering.parentElement.append(spanWhatering)
+        watering.parentElement.append(spanWhatering);
+        Whaterisvalid = false;
     } else {
         spanWhatering.textContent = ""
+        Whaterisvalid = true;
     }
 })
+
+let Imageisvalid = false;
 
 let spanImage = document.createElement('span');
 spanImage.style = "color:red"
@@ -304,10 +334,12 @@ image.addEventListener('input', () => {
     if (!regex.test(image.value)) {
         spanImage.textContent = "the URL is ancorect"
         image.parentElement.append(spanImage);
+        Imageisvalid = false;
 
     } else {
         spanImage.textContent = "";
-        imageDisplay.innerHTML = `<img src="${image.value}" alt="" style="height: 70%;width: 50%;border-radius: 30px;">`
+        imageDisplay.innerHTML = `<img src="${image.value}" alt="" style="height: 70%;width: 50%;border-radius: 30px;">`;
+        Imageisvalid = true;
     }
 })
 
@@ -396,12 +428,12 @@ function modifier(array) {
         let tagNameClicked = e.target.tagName;
         let textContentClicked = e.target.textContent;
         let classes = e.target.className;
-        let parentdiv=e.target.closest('.buttonContainer');
+        let parentdiv = e.target.closest('.buttonContainer');
         let id = parentdiv.dataset.id;
         console.log(id)
         if ((tagNameClicked == "BUTTON" || tagNameClicked == "I") && classes.includes("modifier")) {
             formmodifierContanair.className = "formmodifierContanair";
-            modifierCarte(array,id);
+            modifierCarte(array, id);
 
 
         }
@@ -417,12 +449,12 @@ function supprimer(array) {
         let tagNameClicked = e.target.tagName;
         let textContentClicked = e.target.textContent;
         let classes = e.target.className;
-        let parentdiv=e.target.closest('.buttonContainer');
+        let parentdiv = e.target.closest('.buttonContainer');
         let id = parentdiv.dataset.id;
         console.log(id)
         if ((tagNameClicked == "BUTTON" || tagNameClicked == "I") && classes.includes("supprimer")) {
-            array=array.filter(item=> item.id != id);
-    
+            array = array.filter(item => item.id != id);
+
             afficherCartes(array);
 
 
@@ -432,7 +464,46 @@ function supprimer(array) {
 }
 
 
+//add plante to the array
+let errorSpan = document.createElement('span');
+errorSpan.style = "color:red";
 
+function submitform(array) {
+
+    buttonAjoutPlante.addEventListener('click', (e) => {
+
+        e.preventDefault()
+        if (nameisvalid && SCnameisvalid && priceisvalid && Quantityisvalid && Categorieisvalid && Expoisvalid && Whaterisvalid && Imageisvalid) {
+            const fd = new FormData(formAjoutPlante);
+            const obj = Object.fromEntries(fd);
+            let objet = {
+                id: "plt-" + array.length,
+                name: obj.name,
+                scientificName: obj.scientificName,
+                category: obj.category,
+                exposition: obj.exposition,
+                watering: obj.watering,
+                quantity: obj.quantity,
+                price: obj.price,
+                image: obj.image
+
+            }
+            array.push(objet);
+            afficherCartes(array);
+            errorSpan.textContent = ""
+            Swal.fire({
+                title: "Plante ajouter avec succes",
+                icon: "success",
+                draggable: true
+            });
+
+        } else {
+            errorSpan.textContent = "vous n'east pas remplir toutes les champs"
+            formAjoutPlante.append(errorSpan)
+        }
+    })
+
+}
 
 
 
@@ -456,7 +527,9 @@ async function init() {
     addWateringToSelectModifier(data.plants);
 
 
-    modifier(data.plants) ;
+    modifier(data.plants);
     supprimer(data.plants);
+    submitform(data.plants);
+    
 }
 init();
