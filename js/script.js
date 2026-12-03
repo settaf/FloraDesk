@@ -1,7 +1,7 @@
 //partie de lexport
 
-import { bringDataForCards } from './api.js';
-import { afficherCartes, addCtegoriesToSelect, modifierCarte } from './ui.js';
+import { bringDataForCards, bringLogLatCity,bringwheatherData } from './api.js';
+import { afficherCartes, addCtegoriesToSelect, modifierCarte ,addWhetherInfos} from './ui.js';
 
 
 
@@ -39,11 +39,187 @@ let image = document.getElementById("image")
 let imageDisplay = document.getElementById("imageDisplay")
 
 
+//les variable de meteo
+ let meteoContainer = document.getElementById("meteoContainer");
+ let meteoInput = meteoContainer.querySelector('select');
+ let villeSearch = meteoContainer.querySelector('#villeSearch');
+export let weatherIcone=document.getElementById("weatherIcone")
+export let villeNome=document.getElementById("villeNome")
+export let weatherStatus=document.getElementById("weatherStatus")
+export let Humidité=document.getElementById("Humidité")
+export let Vent=document.getElementById("Vent")
+export let temperature=document.getElementById("temperature")
 
-console.log(exposition)
 
 
-let data = [];
+
+
+
+
+//remplir les select de villes 
+
+
+const cities = [
+    "Casablanca",
+    "Tangier",
+    "Fès",
+    "Marrakech",
+    "Sale",
+    "Meknès",
+    "Rabat",
+    "Agadir",
+    "Kenitra",
+    "Oujda-Angad",
+    "Tétouan",
+    "Safi",
+    "Taourirt",
+    "Temara",
+    "Laâyoune",
+    "El Jadid",
+    "Ait Melloul",
+    "Béni Mellal",
+    "Bouskoura",
+    "Tiznit",
+    "Mohammedia",
+    "Kouribga",
+    "Settat",
+    "Barrechid",
+    "Ad Dakhla",
+    "Nador",
+    "Taza",
+    "Inezgane",
+    "Larache",
+    "Al Khmissat",
+    "Guelmim",
+    "Ksar El Kebir",
+    "Khénifra",
+    "Skhirate",
+    "Beni Yakhlef",
+    "Sidi Yahya Zaer",
+    "Ben Guerir",
+    "Ait Ali",
+    "My Drarga",
+    "Lqoliaa",
+    "El Kelaa des Srarhna",
+    "Moulay Abdallah",
+    "Tiflet",
+    "Oulad Teïma",
+    "Berkane",
+    "Ain El Aouda",
+    "Errachidia",
+    "Al Fqih Ben Çalah",
+    "Ad Darwa",
+    "Martil",
+    "Sidi Slimane",
+    "Oued Zem",
+    "Sefrou",
+    "Taroudannt",
+    "Essaouira",
+    "Azrou",
+    "Guercif",
+    "Warzat",
+    "Fnidq",
+    "Tan-Tan",
+    "Sidi Qacem",
+    "M’diq",
+    "Youssoufia",
+    "Midalt",
+    "Aïn Harrouda",
+    "Souq Sebt Oulad Nemma",
+    "Mehdya",
+    "Ouezzane",
+    "Semara",
+    "Ait Ourir",
+    "Oulad Tayeb",
+    "Tit Mellil",
+    "Sidi Bennour",
+    "Temsia",
+    "Biougra",
+    "Al Hoceïma",
+    "Qasbat Tadla",
+    "Aziylal",
+    "Boujad",
+    "Al Aaroui",
+    "Mrirt",
+    "Tineghir",
+    "Bouknadel",
+    "Cabo Bojador",
+    "Zagora",
+    "Azemmour",
+    "El Hajeb",
+    "Jerada",
+    "El Aïoun",
+    "Tameslouht",
+    "Sidi Yahia El Gharb",
+    "Chichaoua",
+    "Al ’Attawia",
+    "Tabount",
+    "Zaïo",
+    "Aguelmous",
+    "Asilah",
+    "Imzouren",
+    "Mediouna",
+    "Demnat",
+    "Aïn Taoujdat",
+    "Sidi Smai’il",
+    "Moulay Bousselham",
+    "Mechraa Bel Ksiri",
+    "Souk et Tnine Jorf el Mellah",
+    "Zeghanghane",
+    "Oulad Barhil",
+    "Bir Jdid",
+    "Bou Arfa",
+    "Tahannawt",
+    "Arfoud",
+    "Tahla",
+    "Missour",
+    "Sidi Lmokhtar",
+    "Douar Toulal",
+    "Oulad Yaïch",
+    "Zawyat ech Cheïkh",
+    "Imi-n-Tanout",
+    "Sebt Gzoula",
+    "Tifariti"
+];
+
+
+
+cities.forEach((item) => {
+    let option = document.createElement('option');
+    option.value = item;
+    option.textContent = item;
+    meteoInput.appendChild(option);
+})
+
+
+villeSearch.addEventListener('click', async () => {
+    spanError.textContent = "";
+    if (meteoInput.value.length > 0) {
+        let ville = await bringLogLatCity(meteoInput.value.trim());
+        console.log(ville);
+
+        const params = {
+            latitude:ville.latitude,
+            longitude: ville.longitude,
+            hourly: "temperature_2m",
+            current: ["weather_code", "wind_speed_10m", "temperature_2m", "relative_humidity_2m"],
+        };
+        let weather=await bringwheatherData(params);
+        console.log(weather);
+        
+        addWhetherInfos(weather,meteoInput.value)
+
+    } else {
+        spanError.textContent = "entrer le ville first";
+        spanError.style = "color:red;";
+
+
+    }
+})
+
+
+
+
 
 
 
@@ -214,7 +390,6 @@ function addWateringToSelectModifier(tab) {
     })
 }
 
-
 //verifier les champs dans le formilaire
 let nameisvalid = false;
 
@@ -355,43 +530,43 @@ image.addEventListener('input', () => {
 
 // search && filter && sort
 
-function SearchParNmaeOrCategory(tab) {
+// function SearchParNmaeOrCategory(tab) {
 
 
-    SearchInput.addEventListener('input', () => {
-        let filterTable = [];
-        let value = SearchInput.value.toLowerCase();
+//     SearchInput.addEventListener('input', () => {
+//         let filterTable = [];
+//         let value = SearchInput.value.toLowerCase();
 
-        if (!(value.trim() == 0)) {
-            tab.forEach(() => {
+//         if (!(value.trim() == 0)) {
+//             tab.forEach(() => {
 
 
-                filterTable = tab.filter(item => item.name.toLowerCase().includes(value.trim()) || item.category.toLowerCase().includes(value.trim()) || item.scientificName.toLowerCase().includes(value.trim()))
-            });
-            console.log(filterTable)
-            afficherCartes(filterTable);
-        } else {
-            afficherCartes(tab);
-        }
-    })
+//                 filterTable = tab.filter(item => item.name.toLowerCase().includes(value.trim()) || item.category.toLowerCase().includes(value.trim()) || item.scientificName.toLowerCase().includes(value.trim()))
+//             });
+//             console.log(filterTable)
+//             afficherCartes(filterTable);
+//         } else {
+//             afficherCartes(tab);
+//         }
+//     })
 
-}
+// }
 
-function selectParCategories(tab) {
-    SelectionProduct.addEventListener('change', () => {
-        let filterTable = [];
-        let value = SelectionProduct.value.toLowerCase();
-        if (value != "all categories") {
-            tab.forEach(() => {
-                filterTable = tab.filter(item => item.category.toLowerCase().includes(value.trim()))
-            })
-            afficherCartes(filterTable);
-        } else {
-            afficherCartes(tab);
-        }
+// function selectParCategories(tab) {
+//     SelectionProduct.addEventListener('change', () => {
+//         let filterTable = [];
+//         let value = SelectionProduct.value.toLowerCase();
+//         if (value != "all categories") {
+//             tab.forEach(() => {
+//                 filterTable = tab.filter(item => item.category.toLowerCase().includes(value.trim()))
+//             })
+//             afficherCartes(filterTable);
+//         } else {
+//             afficherCartes(tab);
+//         }
 
-    })
-}
+//     })
+// }
 
 function Sort(tab) {
     sorts.addEventListener('change', () => {
@@ -421,6 +596,39 @@ function Sort(tab) {
     })
 }
 
+
+
+function filters(tab) {
+
+
+    function appliqueFilter() {
+        let valueInput = SearchInput.value.toLowerCase();
+        let valueFilter = SelectionProduct.value.toLowerCase();
+
+        let tabFiltrer = tab.filter((item) => {
+            let searchedName =
+                item.name.toLowerCase().includes(valueInput.trim()) ||
+                item.category.toLowerCase().includes(valueInput.trim()) ||
+                item.scientificName.toLowerCase().includes(valueInput.trim());
+            let categorieSearched =
+                valueFilter == "all categories" ||
+                item.category.toLowerCase() === valueFilter;
+
+            return searchedName && categorieSearched;
+
+
+        })
+        afficherCartes(tabFiltrer);
+    }
+
+    SearchInput.addEventListener('input', () => {
+        appliqueFilter();
+    })
+    SelectionProduct.addEventListener('change', () => {
+        appliqueFilter();
+    })
+
+}
 
 //modifer
 function modifier(array) {
@@ -453,7 +661,11 @@ function supprimer(array) {
         let id = parentdiv.dataset.id;
         console.log(id)
         if ((tagNameClicked == "BUTTON" || tagNameClicked == "I") && classes.includes("supprimer")) {
-            array = array.filter(item => item.id != id);
+            let index = array.findIndex(item => item.id != id);
+            if (index !== -1) {
+                array.splice(index, 1);
+                console.log("After delete:", data);
+            }
 
             afficherCartes(array);
 
@@ -466,6 +678,7 @@ function supprimer(array) {
 
 //add plante to the array
 let errorSpan = document.createElement('span');
+let a=121;
 errorSpan.style = "color:red";
 
 function submitform(array) {
@@ -477,7 +690,7 @@ function submitform(array) {
             const fd = new FormData(formAjoutPlante);
             const obj = Object.fromEntries(fd);
             let objet = {
-                id: "plt-" + array.length,
+                id: "plt-"+ a,
                 name: obj.name,
                 scientificName: obj.scientificName,
                 category: obj.category,
@@ -496,6 +709,7 @@ function submitform(array) {
                 icon: "success",
                 draggable: true
             });
+            a++;
 
         } else {
             errorSpan.textContent = "vous n'east pas remplir toutes les champs"
@@ -507,29 +721,31 @@ function submitform(array) {
 
 
 
-
+let data = [];
 async function init() {
-    data = await bringDataForCards();
+    let response = await bringDataForCards();
+    data = response.plants;
+    afficherCartes(data);
+    addCtegoriesToSelect(data);
+    // SearchParNmaeOrCategory(data);
+    // selectParCategories(data);
+    Sort(data);
+    filters(data);
 
-    afficherCartes(data.plants);
-    addCtegoriesToSelect(data.plants);
-    SearchParNmaeOrCategory(data.plants);
-    selectParCategories(data.plants);
-    Sort(data.plants);
+    addExpositionToSelect(data);
+    addCategoryToSelect(data);
+    addWateringToSelect(data);
+
+    addExpositionToSelectModifier(data);
+    addCategoryToSelectModifier(data);
+    addWateringToSelectModifier(data);
 
 
-    addExpositionToSelect(data.plants);
-    addCategoryToSelect(data.plants);
-    addWateringToSelect(data.plants);
-
-    addExpositionToSelectModifier(data.plants);
-    addCategoryToSelectModifier(data.plants);
-    addWateringToSelectModifier(data.plants);
+    modifier(data);
+    supprimer(data);
+    submitform(data);
 
 
-    modifier(data.plants);
-    supprimer(data.plants);
-    submitform(data.plants);
-    
+
 }
 init();

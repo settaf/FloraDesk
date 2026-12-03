@@ -1,5 +1,5 @@
 
-import {cartContainer , formmodifierContanair,formModifier} from './script.js';
+import {cartContainer , formmodifierContanair,formModifier,weatherIcone,villeNome,weatherStatus,Humidité,Vent,temperature} from './script.js';
 import {SelectionProduct} from './script.js';
 
 
@@ -109,5 +109,49 @@ export function modifierCarte(array,id){
         
         
     })
+
+}
+
+
+// controler weather
+const weatherCodes = {
+  0:  { texte: "Ciel dégagé",                 icone: "☀️" },
+  1:  { texte: "Plutôt dégagé",               icone: "🌤️" },
+  2:  { texte: "Partiellement nuageux",       icone: "⛅" },
+  3:  { texte: "Couvert",                     icone: "☁️" },
+  45: { texte: "Brouillard",                  icone: "🌫️" },
+  48: { texte: "Brouillard givrant",          icone: "🌫️" },
+  51: { texte: "Bruine légère",               icone: "🌦️" },
+  53: { texte: "Bruine modérée",              icone: "🌦️" },
+  55: { texte: "Bruine forte",                icone: "🌦️" },
+  56: { texte: "Bruine verglaçante légère",   icone: "🌧️" },
+  57: { texte: "Bruine verglaçante forte",    icone: "🌧️" },
+  61: { texte: "Pluie légère",                icone: "🌧️" },
+  63: { texte: "Pluie modérée",               icone: "🌧️" },
+  65: { texte: "Pluie forte",                 icone: "🌧️" },
+  66: { texte: "Pluie verglaçante légère",    icone: "🌧️" },
+  67: { texte: "Pluie verglaçante forte",     icone: "🌧️" },
+  71: { texte: "Neige légère",                icone: "🌨️" },
+  73: { texte: "Neige modérée",               icone: "🌨️" },
+  75: { texte: "Neige forte",                 icone: "❄️" },
+  77: { texte: "Grains de neige",             icone: "❄️" },
+  80: { texte: "Averses légères",             icone: "🌦️" },
+  81: { texte: "Averses modérées",            icone: "🌧️" },
+  82: { texte: "Averses violentes",           icone: "⛈️" },
+  85: { texte: "Averses de neige légères",    icone: "🌨️" },
+  86: { texte: "Averses de neige fortes",     icone: "❄️" },
+  95: { texte: "Orage",                       icone: "⛈️" },
+  96: { texte: "Orage avec grêle légère",     icone: "⛈️" },
+  99: { texte: "Orage avec grêle forte",      icone: "⛈️" }
+};
+
+export function addWhetherInfos(obj,param){
+    villeNome.textContent=param+",maroc";
+    Humidité.textContent=obj.relative_humidity_2m +"%";
+    Vent.textContent=obj.wind_speed_10m +"km/h";
+    temperature.textContent=obj.temperature_2m +"°C";
+    weatherStatus.textContent=weatherCodes[obj.weather_code].texte || "status unknown";
+    weatherIcone.textContent=weatherCodes[obj.weather_code].icone || "☀️"
+
 
 }

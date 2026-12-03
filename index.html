@@ -13,6 +13,8 @@
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
     <link rel="stylesheet" href="./style.css">
 
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>   
+
 </head>
 
 <body class="body">
@@ -22,7 +24,7 @@
         <div style="width:100%">
             <div class="display_flex_space_between " style="height: 50px;">
                 <div class="display_flex">
-                    <div><i class="ph ph-leaf aside_icones"></i></div>
+                    <div ><i class="ph ph-leaf aside_icones"></i></div>
                     <div style="font-size: 30px;font-weight: 900;" class="font_white">FLORA<span
                             class="green500_fontColor">DESK</span></div>
                 </div>
@@ -115,8 +117,30 @@
                 <h1 class="p_margin_x">Bonjour, Équipe FloraDesk</h1>
                 <p class="p_margin_x gray_color">Voici ce qui se passe dans votre pépinière aujourd'hui.</p>
             </div>
-            <div>
-                <div></div>
+
+            <div style="width: 100%;height: 100%;background-color: white;border-radius: 15px; border: 1px solid grey;display: flex;align-items: center;padding-top: 10px;padding-left: 10px;padding-bottom: 10px; gap: 15px;" id="meteoContainer">
+                <div style="width: 30%;display: flex;flex-direction: column;gap: 15px;">
+                    <select  style="height: 30px;border-radius: 5px;" >
+                        <option value="">choisir un ville</option>
+                    </select>
+                    <button style="height: 30px;border-radius: 5px;" id="villeSearch">rechercher</button>
+                    <div id="spanError"></div>
+                </div>
+                <div style="display: flex; align-items: center;gap: 10px;width: 70%;">
+                    <div style="font-size: 40px;" id="weatherIcone"><i class="ph ph-sun" ></i></div>
+                    <div style="display: flex; align-items: center;justify-content: space-between;width:55%;">
+                        <div>
+                            <h3 id="villeNome">Marrakech, Maroc</h3>
+                            <p id="weatherStatus">Ciel dégagé</p>
+                        </div>
+                        <div><h1 id="temperature">24°C</h1></div>
+                    </div>
+                    <div style="width:2px;height:100%;background-color: #14532D;">|</div>
+                    <div>
+                        <p style="display: flex;gap: 10px;align-items: center;"><i class="ph ph-drop-simple"></i> Humidité<span id="Humidité"> 45%</span> </p>
+                        <p style="display: flex;gap: 10px;align-items: center;"> <i class="ph ph-wind"></i> Vent <span id="Vent"> 12 km/h</span></p>
+                    </div>
+                </div>
             </div>
         </section>
         <section class="display_flex_space_between">
