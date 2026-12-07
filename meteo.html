@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./meteo.css">
+
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body id="meteoContainer">
+    <section
+        style="display: flex;width: 80%;border-radius:40px ;background-color: rgba(240, 248, 255, 0.3);backdrop-filter:blur(10px);align-items: center;justify-content: space-around;">
+        <div style="display: flex;gap: 15px;align-items: center;">
+            <div style="color: green;font-size: 40px;"><i class="ph-fill ph-clover"></i></div>
+            <div style="font-size: 30px;font-weight: 900;">flora<span style="color: green;">Desk</span></div>
+        </div >
+        <div>
+            <ul style="list-style-type: none;display: flex;gap: 25px;">
+                <li><a href="./index.html"> Dashboard</a></li>
+                <li><a href="#"> Inventaire</a></li>
+                <li><a href="./meteo.html"> Meteo </a></li>
+            </ul>
+        </div>
+    </section>
+    <section style="width: 70%;display: flex;flex-direction: column;align-items: center;">
+        <strong style="font-size: 80px;">Météo & Conseils</strong>
+        <p style="font-size: 30px;margin-top:0 ;">Prenez soin de vos plantes, quelle que soit la météo !</p>
+        <select name="" id="villeSelect" style="width: 50%;height: 70px;border-radius: 40px;background-color:antiquewhite;backdrop-filter:blur(5px);">
+            <option value="">choisir un ville</option>
+        </select>
+        
+        <button id="villeSearch"  style="width: 50%;height: 70px;border-radius: 40px;background-color:antiquewhite;backdrop-filter:blur(5px);margin-top: 15px;">search City</button>
+        <span id="spanError"></span>
+    </section>
+    <section style="width: 70%;display: flex;gap: 15px;align-items: center;flex-wrap:wrap ;background-color:antiquewhite;backdrop-filter:blur(5px);padding: 20px;justify-content: space-around;border-radius: 20px;" >
+        <div style="font-size: 70px;" id="weatherIcone">h</div>
+        <div style="display: flex;flex-direction: column;">
+            <strong style="font-size: 40px;" id="temperature">24°C</strong>
+            <strong style="font-size: 30px;" id="villeNome">Casablanca</strong>
+            <p id="weatherStatus" style="font-size: 20px;background-color: burlywood;padding: 10px;border-radius: 30px;backdrop-filter:blur(5px);">hhhh</p>
+        </div>
+        <div>
+            <div style="font-size: 40px;color: blueviolet;"><i class="ph-fill ph-drop"></i></div>
+            <strong style="font-size: 25px;" id="Humidité">65%</strong>
+            <p style="font-size: 20px;">Humidité</p>
+        </div>
+        <div>
+            <div style="font-size: 40px;"><i class="ph ph-wind"></i></div>
+            <strong style="font-size: 25px;" id="Vent">12 km/h</strong>
+            <p style="font-size: 20px;" >Vent</p>
+        </div>
+        <div>
+            <div style="font-size: 40px;color: cadetblue;"><i class="ph-fill ph-cloud-rain"></i></div>
+            <strong style="font-size: 25px;" id="pluie">1 mm</strong>
+            <p style="font-size: 20px;">Pluie</p>
+        </div>
+
+    </section>
+    <section style="width:70%;display:flex;gap: 15px;align-items: center;flex-wrap:wrap ;background-color:antiquewhite;backdrop-filter:blur(5px);padding: 20px;border-radius: 20px;">
+        <div style="width: 30%;height: 100%;">
+            <img src="./assets/cdaa8cc0-9837-4e45-a89e-3e76fd631ed9.png" alt="plante" style="width: 100%;height: 100%;">
+        </div>
+        <div style="display: flex;flex-direction: column;">
+            <strong style="font-size: 50px;">Conseil pour vos plantes</strong>
+            <p style="font-size: 30px;color: gray;" id="conseille"></p>
+        </div>
+    </section>
+    <script src="./js/meteo.js" type="module"></script>
+</body>
+
+</html>

@@ -21,7 +21,7 @@
 
 
     <aside class="aside">
-        <div style="width:100%">
+        <div style="width:100%;"">
             <div class="display_flex_space_between " style="height: 50px;">
                 <div class="display_flex">
                     <div><i class="ph ph-leaf aside_icones"></i></div>
@@ -31,24 +31,21 @@
                 <button style="background: transparent;" class=" border_0" id="closeAside"><i
                         class="ph ph-caret-left aside_icones"></i></button>
             </div>
-            <div>
+            <div style="display:flex;flex-direction:column;gap: 30px;">
                 <p style="color: aqua;">ESPACE DE TRAVAIL</p>
-                <div class="links">
+                <a class="links" href="./index.html">
                     <i class="ph ph-list-dashes aside_icones"></i>
                     <p>Tableau de bord</p>
-                </div>
-                <div class="links">
+                </a>
+                <a class="links" href="#">
                     <i class="ph ph-flower-tulip aside_icones"></i>
                     <p>Inventaire</p>
-                </div>
-                <div class="links">
+                </a>
+                <a class="links" href="./meteo.html">
                     <i class="ph ph-drop aside_icones"></i>
-                    <p>Historique d'arrosage</p>
-                </div>
-                <div class="links">
-                    <i class="ph ph-gear aside_icones"></i>
-                    <p>Paramètres</p>
-                </div>
+                    <p>Meteo</p>
+                </a>
+               
             </div>
         </div>
         <div class="flex_col">
@@ -95,10 +92,10 @@
 
             <div class="hidden_responsive">
                 <ul style="display: flex;gap: 25px;list-style-type: none;padding: 0;margin: 0;flex-wrap: wrap;">
-                    <li><a href="">Dashboard</a></li>
-                    <li><a href="">Inventaire</a></li>
-                    <li><a href="">Hestorique</a></li>
-                    <li><a href="">Settings</a></li>
+                    <li><a href="./index.html">Dashboard</a></li>
+                    <li><a href="#">Inventaire</a></li>
+                    <li><a href="./meteo.html">Meteo</a></li>
+                    
                 </ul>
             </div>
             <button class="buttonHidden_links"><i class="ph ph-text-outdent"></i></button>
@@ -205,7 +202,7 @@
 
         </section>
 
-        <section class="display_flex_space_between" >
+        <section class="display_flex_space_between" style="flex-wrap: wrap;">
             <div>
                 <p class="gray_color">TOUTES VOS PLANTES, AU MÊME ENDROIT</p>
                 <h2 id="info4">Notre inventaire (28)</h2>
@@ -287,7 +284,7 @@
 
 
     <div class="ajoutFormContainerNon" id="formAjoutPlanteContainer">
-        <form action="" class="form" id="formAjoutPlante">
+        <form action="" class="form" id="formAjoutPlante" style="min-width: 420px;">
             <section class="headerform">
                 <button id="closeForm" style="background: transparent;border: 0;color: black;font-size: 40px;">
                     <i class="ph ph-x"></i>
@@ -374,7 +371,7 @@
 
 
     <div class="formmodifierContanairNon" id="formmodifierContanair">
-        <form action="" class="formModifier" id="formModifier">
+        <form action="" class="formModifier" id="formModifier" style="min-width: 420px;">
             <section class="headerform">
                 <button id="closeFormeModify" style="background: transparent;border: 0;color: black;font-size: 40px;">
                     <i class="ph ph-x"></i>

@@ -105,38 +105,67 @@ const weatherCodes = {
 };
 
 export function addWhetherInfosAndConseilles(obj, param) {
-    villeNome.textContent = param + ",maroc";
+
+    villeNome.textContent = param + ", Maroc";
+
     Humidité.textContent = obj.relative_humidity_2m + "%";
-    Vent.textContent = obj.wind_speed_10m + "km/h";
+
+    Vent.textContent = obj.wind_speed_10m + " km/h";
+
     temperature.textContent = obj.temperature_2m + "°C";
-    weatherStatus.textContent = weatherCodes[obj.weather_code].texte || "status unknown";
-    weatherIcone.textContent = weatherCodes[obj.weather_code].icone || "☀️"
 
-   
-    conseilleMssg.textContent = " Conditions normales : entretien habituel";
-    conseilleMssg.style = "color : black";
-    if (obj.weather_code > 95) {
-        conseilleMssg.textContent = " Orage : rentrer le matériel et rester à l'abri";
-        conseilleMssg.style = "color : orange";
-    }
-    else if(obj.rain > 0){
-        conseilleMssg.textContent = " Risque de pluie : réduire l'arrosage extérieur";
-        conseilleMssg.style = "color : gray";
-    }
-    else if(obj.wind_speed_10m >40){
-        conseilleMssg.textContent = " Vent fort : fixer ou rentrer les objets légers";
-        conseilleMssg.style = "color : gray";
+    pluie.textContent = obj.rain + " mm";
+
+    weatherStatus.textContent =
+        weatherCodes[obj.weather_code]?.texte || "Status unknown";
+
+    weatherIcone.textContent =
+        weatherCodes[obj.weather_code]?.icone || "☀️";
+
+
+    conseilleMssg.textContent = "Conditions normales : entretien habituel";
+
+    conseilleMssg.style.color = "black";
+
+    if (obj.weather_code >= 95) {
+
+        conseilleMssg.textContent =
+            "Orage : protéger vos plantes et rester à l'abri";
+
+        conseilleMssg.style.color = "orange";
 
     }
-    else if(obj.temperature_2m >37){
-        conseilleMssg.textContent = " Forte chaleur : surveiller l'hydratation";
-        conseilleMssg.style = "color : orange";
+    else if (obj.rain > 0) {
+
+        conseilleMssg.textContent =
+            "Risque de pluie : réduire l'arrosage extérieur";
+
+        conseilleMssg.style.color = "gray";
+
     }
-    else if(obj.temperature_2m < 5){
-        conseilleMssg.textContent = " Froid : protéger les plantes sensibles";
-        conseilleMssg.style = "color : blue";
+    else if (obj.wind_speed_10m > 40) {
+
+        conseilleMssg.textContent =
+            "Vent fort : protéger les plantes sensibles";
+
+        conseilleMssg.style.color = "gray";
+
     }
-    
-   
+    else if (obj.temperature_2m > 37) {
+
+        conseilleMssg.textContent =
+            "Forte chaleur : surveiller l'hydratation";
+
+        conseilleMssg.style.color = "orange";
+
+    }
+    else if (obj.temperature_2m < 5) {
+
+        conseilleMssg.textContent =
+            "Froid : protéger les plantes sensibles";
+
+        conseilleMssg.style.color = "blue";
+
+    }
 
 }

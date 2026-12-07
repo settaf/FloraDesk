@@ -1,3 +1,18 @@
 body{
-    background-image: url(.assets/680225cb-a680-46f3-be7f-180afa0adad7.png);
+    background-image: url(./assets/680225cb-a680-46f3-be7f-180afa0adad7.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+   
+}
+
+ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
 }

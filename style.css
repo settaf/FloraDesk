@@ -231,6 +231,17 @@ ul li a {
     text-decoration: none;
     color: rgb(27, 59, 43);
     font-size: 20px;
+
+}
+
+a {
+    text-decoration: none;
+
+}
+
+a:hover {
+    color: blue;
+    text-decoration: underline;
 }
 
 
@@ -400,7 +411,8 @@ ul li a {
 .buttonHidden_links {
     display: none;
 }
-.height_50{
+
+.height_50 {
     height: 50px;
 }
 
@@ -423,6 +435,7 @@ ul li a {
         flex-wrap: wrap;
         gap: 15px;
     }
+
     .buttonHidden_links {
         display: block;
         border: 0;
@@ -433,16 +446,17 @@ ul li a {
     .hidden_responsive {
         display: none;
     }
-    
-   
+
+
 }
 
 
 @media screen and (min-width: 0px) and (max-width: 670px) {
-    .flex_col_responsive{
+    .flex_col_responsive {
         display: flex;
         flex-direction: column;
         height: auto;
     }
-    
+
+   
 }
