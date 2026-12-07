@@ -1,9 +1,9 @@
 //partie de lexport
 
-import { bringDataForCards, bringLogLatCity,bringwheatherData } from './api.js';
-import { afficherCartes, addCtegoriesToSelect, modifierCarte ,addWhetherInfos} from './ui.js';
+import { bringDataForCards, bringLogLatCity, bringwheatherData } from './api.js';
+import { afficherCartes, addCtegoriesToSelect, addWhetherInfosAndConseilles } from './ui.js';
 
-
+let data = [];
 
 //partie de la declaration des variables
 
@@ -25,8 +25,6 @@ export const formmodifierContanair = document.getElementById("formmodifierContan
 export const formModifier = document.getElementById("formModifier")
 
 
-
-
 //les variable entre la form
 let namePlant = document.getElementById("namePlant")
 let scientificName = document.getElementById("scientificName")
@@ -40,20 +38,27 @@ let imageDisplay = document.getElementById("imageDisplay")
 
 
 //les variable de meteo
- let meteoContainer = document.getElementById("meteoContainer");
- let meteoInput = meteoContainer.querySelector('select');
- let villeSearch = meteoContainer.querySelector('#villeSearch');
-export let weatherIcone=document.getElementById("weatherIcone")
-export let villeNome=document.getElementById("villeNome")
-export let weatherStatus=document.getElementById("weatherStatus")
-export let Humidité=document.getElementById("Humidité")
-export let Vent=document.getElementById("Vent")
-export let temperature=document.getElementById("temperature")
+let meteoContainer = document.getElementById("meteoContainer");
+let meteoInput = meteoContainer.querySelector('select');
+let villeSearch = meteoContainer.querySelector('#villeSearch');
+export const weatherIcone = document.getElementById("weatherIcone")
+export const villeNome = document.getElementById("villeNome")
+export const weatherStatus = document.getElementById("weatherStatus")
+export const Humidité = document.getElementById("Humidité")
+export const Vent = document.getElementById("Vent")
+export const temperature = document.getElementById("temperature")
+export const conseilleMssg = document.getElementById("conseille")
 
 
 
 
-
+//local storage
+function setLocalStorage(array){
+    localStorage.setItem('data',JSON.stringify(array))
+}
+function getLocalStorage(){
+    return JSON.parse(localStorage.getItem('data'));
+}
 
 
 //remplir les select de villes 
@@ -63,13 +68,12 @@ const cities = [
     "Casablanca",
     "Tangier",
     "Fès",
-    "Marrakech",
+    "Marrakesh",
     "Sale",
     "Meknès",
     "Rabat",
     "Agadir",
     "Kenitra",
-    "Oujda-Angad",
     "Tétouan",
     "Safi",
     "Taourirt",
@@ -81,10 +85,10 @@ const cities = [
     "Bouskoura",
     "Tiznit",
     "Mohammedia",
-    "Kouribga",
+    "Khouribga",
     "Settat",
-    "Barrechid",
-    "Ad Dakhla",
+    "Berrechid",
+    "Al Dakhla",
     "Nador",
     "Taza",
     "Inezgane",
@@ -113,7 +117,7 @@ const cities = [
     "Sidi Slimane",
     "Oued Zem",
     "Sefrou",
-    "Taroudannt",
+    "Taroudant",
     "Essaouira",
     "Azrou",
     "Guercif",
@@ -183,7 +187,7 @@ const cities = [
 ];
 
 
-
+//add cities to page
 cities.forEach((item) => {
     let option = document.createElement('option');
     option.value = item;
@@ -196,18 +200,15 @@ villeSearch.addEventListener('click', async () => {
     spanError.textContent = "";
     if (meteoInput.value.length > 0) {
         let ville = await bringLogLatCity(meteoInput.value.trim());
-        console.log(ville);
 
         const params = {
-            latitude:ville.latitude,
+            latitude: ville.latitude,
             longitude: ville.longitude,
-            hourly: "temperature_2m",
-            current: ["weather_code", "wind_speed_10m", "temperature_2m", "relative_humidity_2m"],
+            current: ["weather_code", "wind_speed_10m", "temperature_2m", "relative_humidity_2m", "rain"],
         };
-        let weather=await bringwheatherData(params);
-        console.log(weather);
-        
-        addWhetherInfos(weather,meteoInput.value)
+        let weather = await bringwheatherData(params);
+
+        addWhetherInfosAndConseilles(weather, meteoInput.value)
 
     } else {
         spanError.textContent = "entrer le ville first";
@@ -230,10 +231,9 @@ closeAside.addEventListener('click', (e) => {
 
 
     if (e.target.tagName == "BUTTON" || e.target.tagName == "I") {
-        console.log(e.target)
         aside.className = "hidden ";
         header.className = "header2"
-        bodi.className = "bodyAfterCloseAside";
+        // bodi.className = "bodyAfterCloseAside";
     }
 
 
@@ -242,13 +242,14 @@ closeAside.addEventListener('click', (e) => {
 openAside.addEventListener('click', (e) => {
 
     if (e.target.tagName == "BUTTON" || e.target.tagName == "I") {
-        console.log(e.target)
         aside.className = "aside";
         header.className = "hidden"
-        bodi.className = "body";
+        // bodi.className = "body";
     }
 
 })
+
+
 
 //open form
 ajoutPlante.addEventListener('click', () => {
@@ -270,9 +271,22 @@ closeForm.addEventListener('click', (e) => {
 
 
 
+//modify Kpis in page
 
-
-
+function modifierLsInfosonpage(tab) {
+    info1.textContent = tab.length;
+    info4.textContent = "Notre inventaire (" + tab.length + ")";
+    let stock = 0;
+    let totalprix = 0;
+    tab.forEach(item => {
+        stock += Number(item.quantity);
+    })
+    tab.forEach(item => {
+        totalprix += Number(item.quantity * item.price);
+    })
+    info2.textContent = stock;
+    info3.textContent = totalprix + " DH";
+}
 
 
 
@@ -281,7 +295,7 @@ closeForm.addEventListener('click', (e) => {
 function addExpositionToSelect(tab) {
 
     let tableau = [];
-    console.log(tab)
+
     tab.forEach(item => {
         if (!tableau.includes(item.exposition)) {
             tableau.push(item.exposition)
@@ -296,10 +310,11 @@ function addExpositionToSelect(tab) {
     })
 }
 
+
 function addCategoryToSelect(tab) {
 
     let tableau = [];
-    console.log(tab)
+    
     tab.forEach(item => {
         if (!tableau.includes(item.category)) {
             tableau.push(item.category)
@@ -314,10 +329,10 @@ function addCategoryToSelect(tab) {
     })
 }
 
+
 function addWateringToSelect(tab) {
 
     let tableau = [];
-    console.log(tab)
     tab.forEach(item => {
         if (!tableau.includes(item.watering)) {
             tableau.push(item.watering)
@@ -334,12 +349,12 @@ function addWateringToSelect(tab) {
 
 
 
+
 //remplir les select dans le formulire modifier
 
 function addExpositionToSelectModifier(tab) {
 
     let tableau = [];
-    console.log(tab)
     tab.forEach(item => {
         if (!tableau.includes(item.exposition)) {
             tableau.push(item.exposition)
@@ -350,14 +365,13 @@ function addExpositionToSelectModifier(tab) {
         let option = document.createElement('option');
         option.value = item;
         option.textContent = item;
-        expositionModifier.append(option);
+        expositionModify.append(option);
     })
 }
 
 function addCategoryToSelectModifier(tab) {
 
     let tableau = [];
-    console.log(tab)
     tab.forEach(item => {
         if (!tableau.includes(item.category)) {
             tableau.push(item.category)
@@ -368,14 +382,13 @@ function addCategoryToSelectModifier(tab) {
         let option = document.createElement('option');
         option.value = item;
         option.textContent = item;
-        categoryPlantmodifier.append(option);
+        categoryPlantModify.append(option);
     })
 }
 
 function addWateringToSelectModifier(tab) {
 
     let tableau = [];
-    console.log(tab)
     tab.forEach(item => {
         if (!tableau.includes(item.watering)) {
             tableau.push(item.watering)
@@ -386,34 +399,34 @@ function addWateringToSelectModifier(tab) {
         let option = document.createElement('option');
         option.value = item;
         option.textContent = item;
-        wateringModifier.appendChild(option);
+        wateringModify.appendChild(option);
     })
 }
 
-//verifier les champs dans le formilaire
+//verifier les champs dans le formilaire ajouter
 let nameisvalid = false;
 
 let spanname = document.createElement('span');
 spanname.style = "color:red"
 namePlant.addEventListener('input', () => {
-    if (namePlant.value.trim().length <= 3) {
+    let regexName = /^[A-Za-z]{4,}$/;
+    if (!regexName.test(namePlant.value)) {
         spanname.textContent = "entrer le nom plus de 3 characters"
         namePlant.parentElement.append(spanname)
         nameisvalid = false;
-        console.log(nameisvalid)
     } else {
         spanname.textContent = "";
         nameisvalid = true;
     }
 })
-console.log(nameisvalid)
 
 let SCnameisvalid = false;
 
 let spannameSc = document.createElement('span');
 spannameSc.style = "color:red"
 scientificName.addEventListener('input', () => {
-    if (scientificName.value.trim().length <= 3) {
+    let regexScName = /^[A-Za-z]{4,}$/;
+    if (!regexScName.test(scientificName.value)) {
         spannameSc.textContent = "entrer le sientific nom plus de 3 characters"
         scientificName.parentElement.append(spannameSc)
         SCnameisvalid = false;
@@ -428,7 +441,8 @@ let priceisvalid = false;
 let spanPrice = document.createElement('span');
 spanPrice.style = "color:red"
 price.addEventListener('input', () => {
-    if (price.value <= 0) {
+    let regexPrice = /^(0\.[1-9][0-9]*|[1-9][0-9]*(\.[0-9]+)?)$/
+    if (!regexPrice.test(price.value)) {
         spanPrice.textContent = "entrer un price nombre et plus de 0"
         price.parentElement.append(spanPrice);
         priceisvalid = false;
@@ -443,7 +457,8 @@ let Quantityisvalid = false;
 let spanQuant = document.createElement('span');
 spanQuant.style = "color:red"
 quantity.addEventListener('input', () => {
-    if (quantity.value <= 0) {
+    let RegexQuantity = /^[1-9][0-9]*$/;
+    if (!RegexQuantity.test(quantity.value)) {
         spanQuant.textContent = "entrer un quantity nombre et plus de 0"
         quantity.parentElement.append(spanQuant)
         Quantityisvalid = false;
@@ -458,7 +473,8 @@ let Categorieisvalid = false;
 let spanCategory = document.createElement('span');
 spanCategory.style = "color:red"
 category.addEventListener('change', () => {
-    if (category.value.length == 0) {
+    let regexCategorie = /^[1-9][0-9]*$/
+    if (!regexCategorie.test(category.value.length)) {
         spanCategory.textContent = "choisir un chois first"
         category.parentElement.append(spanCategory)
         Categorieisvalid = false;
@@ -473,7 +489,8 @@ let Expoisvalid = false;
 let spanExposition = document.createElement('span');
 spanExposition.style = "color:red"
 exposition.addEventListener('change', () => {
-    if (exposition.value.length == 0) {
+    let regexExpo = /^[1-9][0-9]*$/
+    if (!regexExpo.test(exposition.value.length)) {
         spanExposition.textContent = "choisir un chois first"
         exposition.parentElement.append(spanExposition);
         Expoisvalid = false;
@@ -488,7 +505,8 @@ let Whaterisvalid = false;
 let spanWhatering = document.createElement('span');
 spanWhatering.style = "color:red"
 watering.addEventListener('change', () => {
-    if (watering.value.length == 0) {
+    let regexWhater = /^[1-9][0-9]*$/
+    if (!regexWhater.test(watering.value.length)) {
         spanWhatering.textContent = "choisir un chois first"
         watering.parentElement.append(spanWhatering);
         Whaterisvalid = false;
@@ -504,7 +522,6 @@ let spanImage = document.createElement('span');
 spanImage.style = "color:red"
 image.addEventListener('input', () => {
     const regex = /^https?:\/\//i;
-    console.log(regex.test(image.value));
     imageDisplay.innerHTML = ""
     if (!regex.test(image.value)) {
         spanImage.textContent = "the URL is ancorect"
@@ -519,13 +536,133 @@ image.addEventListener('input', () => {
 })
 
 
+//verifier les champs dans le formilaire modifier
+
+
+let nameModisvalid = false;
 
 
 
+namePlantModify.addEventListener('input', () => {
+    let regexName = /^[A-Za-z]{4,}$/;
+    if (!regexName.test(namePlantModify.value)) {
+        spanname.textContent = "entrer le nom plus de 3 characters"
+        namePlantModify.parentElement.append(spanname)
+        nameModisvalid = false;
+    } else {
+        spanname.textContent = "";
+        nameModisvalid = true;
+    }
+})
 
 
+let SCnameModisvalid = false;
+let scientificNameModify = document.getElementById("scientificNameModify");
+
+scientificNameModify.addEventListener('input', () => {
+    let regexScName = /^[A-Za-z]{4,}$/;
+    if (!regexScName.test(scientificNameModify.value)) {
+        spannameSc.textContent = "entrer le sientific nom plus de 3 characters"
+        scientificNameModify.parentElement.append(spannameSc)
+        SCnameModisvalid = false;
+    } else {
+        spannameSc.textContent = "";
+        SCnameModisvalid = true;
+    }
+})
+
+let priceModisvalid = false;
 
 
+priceModify.addEventListener('input', () => {
+    let regexPrice = /^(0\.[1-9][0-9]*|[1-9][0-9]*(\.[0-9]+)?)$/
+    if (!regexPrice.test(priceModify.value)) {
+        spanPrice.textContent = "entrer un price nombre et plus de 0"
+        priceModify.parentElement.append(spanPrice);
+        priceModisvalid = false;
+    } else {
+        spanPrice.textContent = "";
+        priceModisvalid = true;
+    }
+})
+
+let QuantityModisvalid = false;
+
+
+quantityModify.addEventListener('input', () => {
+    let RegexQuantity = /^[1-9][0-9]*$/;
+    if (!RegexQuantity.test(quantityModify.value)) {
+        spanQuant.textContent = "entrer un quantity nombre et plus de 0"
+        quantityModify.parentElement.append(spanQuant)
+        QuantityModisvalid = false;
+    } else {
+        spanQuant.textContent = ""
+        QuantityModisvalid = true;
+    }
+})
+
+let CategorieModisvalid = false;
+
+
+categoryPlantModify.addEventListener('change', () => {
+    let regexCategorie = /^[1-9][0-9]*$/
+    if (!regexCategorie.test(categoryPlantModify.value.length)) {
+        spanCategory.textContent = "choisir un chois first"
+        categoryPlantModify.parentElement.append(spanCategory)
+        CategorieModisvalid = false;
+    } else {
+        spanCategory.textContent = ""
+        CategorieModisvalid = true;
+    }
+})
+
+let ExpoisModvalid = false;
+
+
+expositionModify.addEventListener('change', () => {
+    let regexExpo = /^[1-9][0-9]*$/
+    if (!regexExpo.test(expositionModify.value.length)) {
+        spanExposition.textContent = "choisir un chois first"
+        expositionModify.parentElement.append(spanExposition);
+        ExpoisModvalid = false;
+    } else {
+        spanExposition.textContent = ""
+        ExpoisModvalid = true;
+    }
+})
+
+let WhaterModisvalid = false;
+
+
+wateringModify.addEventListener('change', () => {
+    let regexWhater = /^[1-9][0-9]*$/
+    if (!regexWhater.test(wateringModify.value.length)) {
+        spanWhatering.textContent = "choisir un chois first"
+        wateringModify.parentElement.append(spanWhatering);
+        WhaterModisvalid = false;
+    } else {
+        spanWhatering.textContent = ""
+        WhaterModisvalid = true;
+    }
+})
+
+let ImageModisvalid = false;
+
+
+imageModify.addEventListener('input', () => {
+    const regex = /^https?:\/\//i;
+    imageDisplay.innerHTML = ""
+    if (!regex.test(imageModify.value)) {
+        spanImage.textContent = "the URL is ancorect"
+        imageModify.parentElement.append(spanImage);
+        ImageModisvalid = false;
+
+    } else {
+        spanImage.textContent = "";
+        imageDisplay.innerHTML = `<img src="${image.value}" alt="" style="height: 70%;width: 50%;border-radius: 30px;">`;
+        ImageModisvalid = true;
+    }
+})
 
 
 // search && filter && sort
@@ -571,7 +708,6 @@ image.addEventListener('input', () => {
 function Sort(tab) {
     sorts.addEventListener('change', () => {
         let sortTab = [];
-        console.log(tab);
 
         if (sorts.value == "Name: A-Z") {
 
@@ -579,17 +715,14 @@ function Sort(tab) {
             afficherCartes(sortTab);
         }
         else if (sorts.value == "Prix :Croissant") {
-            // sortTab= tab.sort((a, b) => a.name.localeCompare(b.name))
             sortTab = tab.sort((a, b) => a.price - b.price)
             afficherCartes(sortTab);
         }
         else if (sorts.value == "Prix :Decroissant") {
-            // sortTab= tab.sort((a, b) => a.name.localeCompare(b.name))
             sortTab = tab.sort((a, b) => b.price - a.price)
             afficherCartes(sortTab);
         }
         else if (sorts.value == "Stock") {
-            // sortTab= tab.sort((a, b) => a.name.localeCompare(b.name))
             sortTab = tab.sort((a, b) => a.quantity - b.quantity)
             afficherCartes(sortTab);
         }
@@ -598,8 +731,8 @@ function Sort(tab) {
 
 
 
+//filter par vcategorie et recherche par nom orScNom
 function filters(tab) {
-
 
     function appliqueFilter() {
         let valueInput = SearchInput.value.toLowerCase();
@@ -619,6 +752,7 @@ function filters(tab) {
 
         })
         afficherCartes(tabFiltrer);
+        modifierLsInfosonpage(tabFiltrer);
     }
 
     SearchInput.addEventListener('input', () => {
@@ -630,44 +764,93 @@ function filters(tab) {
 
 }
 
+
 //modifer
+let currentId = null;
+
+function RemplirModifyformChamps(array, id) {
+    let index = array.findIndex(item => item.id == id);
+    console.log(index);
+    let name = formmodifierContanair.querySelector('input[name="name"]').value = array[index].name;
+    let scientificName = formmodifierContanair.querySelector('input[name="scientificName"]').value = array[index].scientificName;
+    let category = formmodifierContanair.querySelector('select[name="category"]').value = array[index].category;
+    let exposition = formmodifierContanair.querySelector('select[name="exposition"]').value = array[index].exposition;
+    let watering = formmodifierContanair.querySelector('select[name="watering"]').value = array[index].watering;
+    let quantity = formmodifierContanair.querySelector('input[name="quantity"]').value = array[index].quantity;
+    let price = formmodifierContanair.querySelector('input[name="price"]').value = array[index].price;
+    let image = formmodifierContanair.querySelector('input[name="image"]').value = array[index].image;
+ 
+}
+
 function modifier(array) {
     cartContainer.addEventListener('click', (e) => {
-        let tagNameClicked = e.target.tagName;
-        let textContentClicked = e.target.textContent;
-        let classes = e.target.className;
-        let parentdiv = e.target.closest('.buttonContainer');
-        let id = parentdiv.dataset.id;
-        console.log(id)
-        if ((tagNameClicked == "BUTTON" || tagNameClicked == "I") && classes.includes("modifier")) {
-            formmodifierContanair.className = "formmodifierContanair";
-            modifierCarte(array, id);
+        
+        const btn = e.target.closest('button');
+        if (!btn) return; 
+        const id = btn.closest('.buttonContainer').dataset.id;
 
+        if ((btn.tagName == "BUTTON" || btn.tagName == "I") && btn.className.includes("modifier")) {
+            currentId = id;
+            formmodifierContanair.className = "formmodifierContanair";
+            RemplirModifyformChamps(array, id);
 
         }
     })
 
 }
 
+formmodifierContanair.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return; 
+        e.preventDefault()
+        
+        if (btn.textContent.trim() == "modifier") {
+            const plante = data.find(p => p.id == currentId);
+            let fd = new FormData(formModifier);
+            let objet = Object.fromEntries(fd);
+            plante.id = currentId;
+            plante.name = objet.name;
+            plante.scientificName = objet.scientificName;
+            plante.category = objet.category;
+            plante.exposition = objet.exposition;
+            plante.watering = objet.watering;
+            plante.quantity = Number(objet.quantity);
+            plante.price = Number(objet.price);
+            plante.image = objet.image;
+            setLocalStorage(data);
+            afficherCartes(data)
+            
+            formmodifierContanair.className = "formmodifierContanairNon";
+            modifierLsInfosonpage(data)
+        }
+        if ((btn.tagName== "BUTTON" || btn.tagName == "I") && btn.textContent != "modifier") {
+           
+            formmodifierContanair.className = "formmodifierContanairNon";
+        }
+
+
+
+})
+
+
 
 
 //supprimer
 function supprimer(array) {
     cartContainer.addEventListener('click', (e) => {
-        let tagNameClicked = e.target.tagName;
-        let textContentClicked = e.target.textContent;
-        let classes = e.target.className;
-        let parentdiv = e.target.closest('.buttonContainer');
-        let id = parentdiv.dataset.id;
-        console.log(id)
-        if ((tagNameClicked == "BUTTON" || tagNameClicked == "I") && classes.includes("supprimer")) {
-            let index = array.findIndex(item => item.id != id);
+        const btn = e.target.closest('button');
+        if (!btn) return; 
+        const id = btn.closest('.buttonContainer').dataset.id;
+        
+        if ((btn.tagName == "BUTTON" || btn.tagName == "I") && btn.className.includes("supprimer")) {
+            let index = array.findIndex(item => item.id == id);
             if (index !== -1) {
                 array.splice(index, 1);
-                console.log("After delete:", data);
+                setLocalStorage(array);
             }
 
             afficherCartes(array);
+            modifierLsInfosonpage(array)
 
 
         }
@@ -678,7 +861,7 @@ function supprimer(array) {
 
 //add plante to the array
 let errorSpan = document.createElement('span');
-let a=121;
+let a = 121;
 errorSpan.style = "color:red";
 
 function submitform(array) {
@@ -690,7 +873,7 @@ function submitform(array) {
             const fd = new FormData(formAjoutPlante);
             const obj = Object.fromEntries(fd);
             let objet = {
-                id: "plt-"+ a,
+                id: "plt-" + a,
                 name: obj.name,
                 scientificName: obj.scientificName,
                 category: obj.category,
@@ -702,6 +885,7 @@ function submitform(array) {
 
             }
             array.push(objet);
+            setLocalStorage(array);
             afficherCartes(array);
             errorSpan.textContent = ""
             Swal.fire({
@@ -710,6 +894,7 @@ function submitform(array) {
                 draggable: true
             });
             a++;
+            modifierLsInfosonpage(array)
 
         } else {
             errorSpan.textContent = "vous n'east pas remplir toutes les champs"
@@ -721,31 +906,69 @@ function submitform(array) {
 
 
 
-let data = [];
+
 async function init() {
-    let response = await bringDataForCards();
-    data = response.plants;
-    afficherCartes(data);
-    addCtegoriesToSelect(data);
-    // SearchParNmaeOrCategory(data);
-    // selectParCategories(data);
-    Sort(data);
-    filters(data);
+    let dataStored = getLocalStorage();
 
-    addExpositionToSelect(data);
-    addCategoryToSelect(data);
-    addWateringToSelect(data);
+    if (dataStored !== null) {
+        data = dataStored;
 
-    addExpositionToSelectModifier(data);
-    addCategoryToSelectModifier(data);
-    addWateringToSelectModifier(data);
+    } else {
+        let response = await bringDataForCards();
+
+        data = response.plants;
+
+        setLocalStorage(data);
+    }
 
 
-    modifier(data);
-    supprimer(data);
-    submitform(data);
+    afficherCartes(dataStored);
+    addCtegoriesToSelect(dataStored);
+    modifierLsInfosonpage(dataStored)
 
+    addCategoryToSelect(dataStored)
+    addExpositionToSelect(dataStored);
+    addWateringToSelect(dataStored)
+
+    addCategoryToSelectModifier(dataStored);
+    addExpositionToSelectModifier(dataStored);
+    addWateringToSelectModifier(dataStored);
+
+    Sort(dataStored);
+    filters(dataStored);
+
+    modifier(dataStored);
+    supprimer(dataStored);
+    submitform(dataStored);
 
 
 }
 init();
+
+
+
+
+
+
+
+//afficher la date 
+
+const dateAffichage = document.getElementById("date");
+let now = new Date();
+dateAffichage.textContent = now.toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+});
+
+
+
+
+
+resetFilters.addEventListener('click',()=>{
+    SelectionProduct.value="All Categories";
+    SearchInput.value="";
+    afficherCartes(data);
+    modifierLsInfosonpage(data);
+})

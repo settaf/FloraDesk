@@ -11,7 +11,7 @@ export async function bringDataForCards(){
 
 
 export async function bringLogLatCity(param){
-    let api=`https://geocoding-api.open-meteo.com/v1/search?name=${param}&count1&format=json`;
+    let api=`https://geocoding-api.open-meteo.com/v1/search?name=${param}&count=1&format=json`;
 
     try{
         let responce = await fetch(api);

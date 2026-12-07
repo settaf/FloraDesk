@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
     <link rel="stylesheet" href="./style.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>   
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 </head>
 
@@ -24,11 +24,11 @@
         <div style="width:100%">
             <div class="display_flex_space_between " style="height: 50px;">
                 <div class="display_flex">
-                    <div ><i class="ph ph-leaf aside_icones"></i></div>
-                    <div style="font-size: 30px;font-weight: 900;" class="font_white">FLORA<span
-                            class="green500_fontColor">DESK</span></div>
+                    <div><i class="ph ph-leaf aside_icones"></i></div>
+                    <div style="font-size: 30px;font-weight: 900; -webkit-text-stroke: 1px brown" class="font_white">
+                        FLORA<span class="green500_fontColor">DESK</span></div>
                 </div>
-                <button class="green900_bg border_0" id="closeAside"><i
+                <button style="background: transparent;" class=" border_0" id="closeAside"><i
                         class="ph ph-caret-left aside_icones"></i></button>
             </div>
             <div>
@@ -73,13 +73,13 @@
 
     <main>
         <section id="header" class="header1">
-            <button id="openAside" style="background: transparent;border: 0;color: black;font-size: 40px;"><i
+            <button id="openAside" class="hidden_responsive" style="background: transparent;border: 0;color: black;font-size: 40px;"><i
                     class="ph ph-text-outdent"></i></button>
             <img src="./assets/2d9a47ee-1189-410e-8974-3b1dff8c0d42.png" alt="" style="height: 100px;width: 20%;">
 
             <div style="height: 50px;width: 1px;background-color: rgb(27, 59, 43);"></div>
             <div
-                style="width: 15%;height: 50%;backdrop-filter: blur(20px);border: 1px solid aqua;border-radius: 20px;display: flex;padding: 10px;align-items: center;gap: 20px;">
+                style="width: 160px;height: 50%;backdrop-filter: blur(20px);border: 1px solid aqua;border-radius: 20px;display: flex;padding: 10px;align-items: center;gap: 20px;">
                 <div style="font-size: 25px;color: rgb(27, 59, 43);"><i class="ph-fill ph-map-pin"></i></div>
                 <div>
                     <strong style="color: rgb(27, 59, 43);">Casablanca</strong>
@@ -93,7 +93,7 @@
 
             <div style="height: 50px;width: 1px;background-color: rgb(27, 59, 43);"></div>
 
-            <div>
+            <div class="hidden_responsive">
                 <ul style="display: flex;gap: 25px;list-style-type: none;padding: 0;margin: 0;flex-wrap: wrap;">
                     <li><a href="">Dashboard</a></li>
                     <li><a href="">Inventaire</a></li>
@@ -101,54 +101,63 @@
                     <li><a href="">Settings</a></li>
                 </ul>
             </div>
+            <button class="buttonHidden_links"><i class="ph ph-text-outdent"></i></button>
 
         </section>
 
 
-        <section class="grid_2_1fr">
+        <section class="display_flex" style="flex-wrap: wrap;justify-content: space-between;">
             <div>
                 <div class="display_flex gray_color">
                     <div
                         style="background-color: #22C55E;border-radius: 50%;height: 16px;width: 16px;display: flex;justify-content: center;align-items: center;">
                         <div style="background-color: #14532D;border-radius: 50%;height: 8px;width: 8px;"></div>
                     </div>
-                    Lundi 30 novembre 2026
+                    <h4 id="date"></h4>
                 </div>
                 <h1 class="p_margin_x">Bonjour, Équipe FloraDesk</h1>
                 <p class="p_margin_x gray_color">Voici ce qui se passe dans votre pépinière aujourd'hui.</p>
             </div>
 
-            <div style="width: 100%;height: 100%;background-color: white;border-radius: 15px; border: 1px solid grey;display: flex;align-items: center;padding-top: 10px;padding-left: 10px;padding-bottom: 10px; gap: 15px;" id="meteoContainer">
-                <div style="width: 30%;display: flex;flex-direction: column;gap: 15px;">
-                    <select  style="height: 30px;border-radius: 5px;" >
-                        <option value="">choisir un ville</option>
-                    </select>
-                    <button style="height: 30px;border-radius: 5px;" id="villeSearch">rechercher</button>
-                    <div id="spanError"></div>
-                </div>
-                <div style="display: flex; align-items: center;gap: 10px;width: 70%;">
-                    <div style="font-size: 40px;" id="weatherIcone"><i class="ph ph-sun" ></i></div>
-                    <div style="display: flex; align-items: center;justify-content: space-between;width:55%;">
-                        <div>
-                            <h3 id="villeNome">Marrakech, Maroc</h3>
-                            <p id="weatherStatus">Ciel dégagé</p>
+            <div class="shadow_box" style="border-radius: 15px;">
+                <div style="width: 100%;height: 100%;background-color: white;border-radius: 15px 15px 0 0 ; border: 1px solid grey;display: flex;align-items: center;padding-top: 10px;padding-left: 10px;padding-bottom: 10px; gap: 15px;flex-wrap: wrap;" 
+                    id="meteoContainer" >
+                    <div style="width: 27%;display: flex;flex-direction: column;gap: 15px;">
+                        <select style="height: 30px;border-radius: 5px;">
+                            <option value="">choisir un ville</option>
+                        </select>
+                        <button style="height: 30px;border-radius: 5px;" id="villeSearch">rechercher</button>
+                        <div id="spanError"></div>
+                    </div>
+                    <div style="display: flex; align-items: center;gap: 10px;width: 70%; flex-wrap: wrap;flex-grow: 1;">
+                        <div style="font-size: 40px;" id="weatherIcone"><i class="ph ph-sun"></i></div>
+                        <div style="display: flex; align-items: center;justify-content: space-between;width:55%;flex-grow: 1;">
+                            <div>
+                                <h3 id="villeNome">Marrakech, Maroc</h3>
+                                <p id="weatherStatus">Ciel dégagé</p>
+                            </div>
+                            <div>
+                                <h1 id="temperature">24°C</h1>
+                            </div>
                         </div>
-                        <div><h1 id="temperature">24°C</h1></div>
-                    </div>
-                    <div style="width:2px;height:100%;background-color: #14532D;">|</div>
-                    <div>
-                        <p style="display: flex;gap: 10px;align-items: center;"><i class="ph ph-drop-simple"></i> Humidité<span id="Humidité"> 45%</span> </p>
-                        <p style="display: flex;gap: 10px;align-items: center;"> <i class="ph ph-wind"></i> Vent <span id="Vent"> 12 km/h</span></p>
+                        <div style="width:2px;height:100%;background-color: #14532D;">|</div>
+                        <div>
+                            <p style="display: flex;gap: 10px;align-items: center;"><i class="ph ph-drop-simple"></i>
+                                Humidité<span id="Humidité"> 45%</span> </p>
+                            <p style="display: flex;gap: 10px;align-items: center;"> <i class="ph ph-wind"></i> Vent
+                                <span id="Vent"> 12 km/h</span></p>
+                        </div>
                     </div>
                 </div>
+                <div class="border" style="width: 100%;height: 20px;display: flex;align-items: center;color:red;font-size: 18px;border-radius: 0 0 15px 15px;padding-left: 10px;">. Conseille : <p id="conseille"></p></div>
             </div>
         </section>
-        <section class="display_flex_space_between">
+        <section class="display_flex_space_between" style="flex-wrap: wrap;">
             <div>
                 <p class="p_margin_x gray_color">VOTRE PÉPINIÈRE EN UN COUP D'ŒIL</p>
                 <h2 class="p_margin_x">Indicateurs clés</h2>
             </div>
-            <div class="display_flex gray_color">
+            <div class="display_flex gray_color" >
                 <div
                     style="background-color: #22C55E;border-radius: 50%;height: 10px;width: 10px;display: flex;justify-content: center;align-items: center;">
                     <div style="background-color: #14532D;border-radius: 50%;height:5px; width:5px;"></div>
@@ -158,36 +167,36 @@
             </div>
         </section>
 
-        <section class="grid_3fr">
-            <div class="bg_Gray_900 border">
+        <section class="grid_3fr ">
+            <div class="bg_Gray_900 border image_infos shadow_box">
                 <div class="display_flex_space_between">
                     <div class="icinos_main"><i class="ph ph-leaf "></i></div>
                     <span>01</span>
                 </div>
                 <div>
-                    <h1>28</h1>
+                    <h1 id="info1">28</h1>
                     <strong>Espèces différentes</strong>
                     <p class="p_margin_x">variétés dans votre catalogue</p>
                 </div>
             </div>
-            <div class="bg_Gray_900 border">
+            <div class="bg_Gray_900 border image_infos shadow_box">
                 <div class="display_flex_space_between">
                     <div class="icinos_main"><i class="ph ph-plant "></i></div>
                     <span>02</span>
                 </div>
                 <div>
-                    <h1>228</h1>
+                    <h1 id="info2">228</h1>
                     <strong>Plantes en stock</strong>
                     <p class="p_margin_x">unités prêtes à la vente</p>
                 </div>
             </div>
-            <div class="bg_Gray_900 border">
+            <div class="bg_Gray_900 border image_infos shadow_box">
                 <div class="display_flex_space_between">
                     <div class="icinos_main"><i class="ph ph-flower-tulip"></i></div>
                     <span>03</span>
                 </div>
                 <div>
-                    <h1>34 500 DH</h1>
+                    <h1 id="info3">34 500 DH</h1>
                     <strong>Valeur de l'inventaire</strong>
                     <p class="p_margin_x">estimation du stock actuel</p>
                 </div>
@@ -196,10 +205,10 @@
 
         </section>
 
-        <section class="display_flex_space_between">
+        <section class="display_flex_space_between" >
             <div>
                 <p class="gray_color">TOUTES VOS PLANTES, AU MÊME ENDROIT</p>
-                <h2>Notre inventaire (28)</h2>
+                <h2 id="info4">Notre inventaire (28)</h2>
             </div>
             <div class="gray_color">
                 Voir tout l'inventaire <i class="ph ph-arrow-right"></i>
@@ -207,18 +216,19 @@
 
         </section>
 
-        <section class="flex_col">
-            <div class="grid_2_1_1_1fr" style="height: 50px;">
-                <button style="background-color: #feffff;justify-content: center;border-radius: 30px;font-size: 30px;" class="display_flex"><i class="ph ph-arrow-clockwise"></i></button>
+        <section class="flex_col " >
+            <div class="grid_2_1_1_1fr flex_col_responsive height_50" >
+                <button style="background-color: #feffff;justify-content: center;border-radius: 30px;font-size: 30px;" id="resetFilters"
+                    class="display_flex shadow_box height_50"><i class="ph ph-arrow-clockwise"></i></button>
                 <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;"
-                    class="my-div">
+                    class="my-div shadow_box height_50">
                     <i class="ph ph-magnifying-glass siz_20_px"></i>
                     <input type="text" name="search" id="SearchInput"
                         style="height: 100%;width: 100%;border-radius: 15px;" class="input border_0"
                         placeholder="recherche par nom et categorie de plantes ....">
                 </div>
                 <div style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;"
-                    class="my-div">
+                    class="my-div shadow_box height_50">
                     <i class="ph ph-list-dashes siz_20_px"></i>
                     <select name="categories" id="SelectionProduct"
                         style="height: 100%;width: 100%;border-radius: 10px;" class="input border_0">
@@ -226,16 +236,16 @@
                     </select>
                 </div>
                 <div
-                    style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;">
+                    style="height: 100%;width: 100%;background-color: white;border-radius: 10px;display: flex;align-items: center;" class="height_50">
                     <select name="sort" id="sorts" style="height: 100%;width: 100%;border-radius: 10px;"
-                        class="border_0">
+                        class="border_0 shadow_box">
                         <option value="Name: A-Z">Name: A-Z</option>
                         <option value="Prix :Decroissant">Prix :Decroissant</option>
                         <option value="Prix :Croissant">Prix :Croissant</option>
                         <option value="Stock">Stock</option>
                     </select>
                 </div>
-                <button id="ajoutPlante"
+                <button id="ajoutPlante" class="shadow_box height_50"
                     style="background-color: #14532D;border-radius: 10px;color: aliceblue;font-weight: 800;font-size: 15px;">+
                     Ajouter une plante</button>
             </div>
@@ -276,96 +286,10 @@
     </main>
 
 
-<div class="ajoutFormContainerNon" id="formAjoutPlanteContainer">
-    <form action="" class="form" id="formAjoutPlante">
-        <section class="headerform">
-            <button id="closeForm" style="background: transparent;border: 0;color: black;font-size: 40px;">
-                <i class="ph ph-x"></i>
-            </button>
-            <img src="./assets/2d9a47ee-1189-410e-8974-3b1dff8c0d42.png" alt="" style="height: 100px;width: 30%;">
-        </section>
-
-        <section class="display_flex_space_between" style="width: 100%;">
-            <div>
-                <h1>Ajouter une plante</h1>
-                <p>Ajoutez une nouvelle référence à votre inventaire.</p>
-            </div>
-            <div class=" display_flex"
-                style="height: 30px;padding: 5px; background-color: #e2e8f0;justify-content: center;border-radius: 20px; color: green;">
-                Nouvelle plante</div>
-        </section>
-        <section>
-            <h2>Informations générales</h2>
-            <div style="display: grid;grid-template-columns: 1fr 1fr;gap: 20px;">
-                <div style="display: flex;flex-direction: column;">
-                    <label for="">*Nom commun</label>
-                    <input type="text" name="name" class="input" id="namePlant">
-                </div>
-
-                <div style="display: flex;flex-direction: column;">
-                    <label for="">*Nom scientifique</label>
-                    <input type="text" name="scientificName" class="input" id="scientificName">
-                </div>
-
-                <div style="display: flex;flex-direction: column;">
-                    <label for="">*Catégorie</label>
-                    <select name="category" class="input" id="categoryPlant">
-                        <option value="">Choisir un categorie</option>
-                    </select>
-                </div>
-
-                <div style="display: flex;flex-direction: column;">
-                    <label for="">*exposition</label>
-                    <select name="exposition" class="input" id="exposition">
-                        <option value="">Choisir un exposition</option>
-                    </select>
-                </div>
-
-                <div style="display: flex;flex-direction: column;">
-                    <label for="">*watering</label>
-                    <select name="watering" class="input" id="watering">
-                        <option value="">Choisir un watering</option>
-                    </select>
-                </div>
-
-                <div style="display: flex;flex-direction: column;">
-                    <label for="">*Quantité </label>
-                    <input type="number" step="1" name="quantity" class="input" id="quantity">
-                </div>
-
-                <div style="display: flex;flex-direction: column;">
-                    <label for="">*Prix unitaire (DH)</label>
-                    <input type="number" step="0.1" name="price" class="input" id="price">
-                </div>
-
-                <div style="display: flex;flex-direction: column;">
-                    <label for="">*Image URL</label>
-                    <input type="text" name="image" class="input" id="image">
-                </div>
-            </div>
-        </section>
-        <section style="height: 200px;display: flex;justify-content: center;align-items: center;" id="imageDisplay">
-        </section>
-        <section>
-            <button class="buttonform " style="color: red;border:1px solid red;font-size: 15px;" id="anullerForm">anuller</button>
-            <button class="buttonform" id="buttonAjoutPlante"
-                style="color: white;border:1px solid aqua;font-size: 15px;background-color: #14532D;">ajouter un
-                plante</button>
-        </section>
-    </form>
-
-</div>
-
-
-
-
-
-
-
-    <div class="formmodifierContanairNon" id="formmodifierContanair">
-        <form action="" class="formModifier" id="formModifier">
+    <div class="ajoutFormContainerNon" id="formAjoutPlanteContainer">
+        <form action="" class="form" id="formAjoutPlante">
             <section class="headerform">
-                <button id="openAside" style="background: transparent;border: 0;color: black;font-size: 40px;">
+                <button id="closeForm" style="background: transparent;border: 0;color: black;font-size: 40px;">
                     <i class="ph ph-x"></i>
                 </button>
                 <img src="./assets/2d9a47ee-1189-410e-8974-3b1dff8c0d42.png" alt="" style="height: 100px;width: 30%;">
@@ -373,12 +297,12 @@
 
             <section class="display_flex_space_between" style="width: 100%;">
                 <div>
-                    <h1>modifier le plante</h1>
-                    <p>modifier un existance plante.</p>
+                    <h1>Ajouter une plante</h1>
+                    <p>Ajoutez une nouvelle référence à votre inventaire.</p>
                 </div>
                 <div class=" display_flex"
                     style="height: 30px;padding: 5px; background-color: #e2e8f0;justify-content: center;border-radius: 20px; color: green;">
-                    modifier</div>
+                    Nouvelle plante</div>
             </section>
             <section>
                 <h2>Informations générales</h2>
@@ -395,21 +319,21 @@
 
                     <div style="display: flex;flex-direction: column;">
                         <label for="">*Catégorie</label>
-                        <select name="category" class="input" id="categoryPlantmodifier">
+                        <select name="category" class="input" id="categoryPlant">
                             <option value="">Choisir un categorie</option>
                         </select>
                     </div>
 
                     <div style="display: flex;flex-direction: column;">
                         <label for="">*exposition</label>
-                        <select name="exposition" class="input" id="expositionModifier">
+                        <select name="exposition" class="input" id="exposition">
                             <option value="">Choisir un exposition</option>
                         </select>
                     </div>
 
                     <div style="display: flex;flex-direction: column;">
                         <label for="">*watering</label>
-                        <select name="watering" class="input" id="wateringModifier">
+                        <select name="watering" class="input" id="watering">
                             <option value="">Choisir un watering</option>
                         </select>
                     </div>
@@ -433,9 +357,96 @@
             <section style="height: 200px;display: flex;justify-content: center;align-items: center;" id="imageDisplay">
             </section>
             <section>
-                <button class="buttonform " style="color: red;border:1px solid red;font-size: 15px;">anuller</button>
+                <button class="buttonform " style="color: red;border:1px solid red;font-size: 15px;"
+                    id="anullerForm">anuller</button>
+                <button class="buttonform" id="buttonAjoutPlante"
+                    style="color: white;border:1px solid aqua;font-size: 15px;background-color: #14532D;">ajouter un
+                    plante</button>
+            </section>
+        </form>
+
+    </div>
+
+
+
+
+
+
+
+    <div class="formmodifierContanairNon" id="formmodifierContanair">
+        <form action="" class="formModifier" id="formModifier">
+            <section class="headerform">
+                <button id="closeFormeModify" style="background: transparent;border: 0;color: black;font-size: 40px;">
+                    <i class="ph ph-x"></i>
+                </button>
+                <img src="./assets/2d9a47ee-1189-410e-8974-3b1dff8c0d42.png" alt="" style="height: 100px;width: 30%;">
+            </section>
+
+            <section class="display_flex_space_between" style="width: 100%;">
+                <div>
+                    <h1>modifier le plante</h1>
+                    <p>modifier un existance plante.</p>
+                </div>
+                <div class=" display_flex"
+                    style="height: 30px;padding: 5px; background-color: #e2e8f0;justify-content: center;border-radius: 20px; color: green;">
+                    modifier</div>
+            </section>
+            <section>
+                <h2>Informations générales</h2>
+                <div style="display: grid;grid-template-columns: 1fr 1fr;gap: 20px;">
+                    <div style="display: flex;flex-direction: column;">
+                        <label for="">*Nom commun</label>
+                        <input type="text" name="name" class="input" id="namePlantModify">
+                    </div>
+
+                    <div style="display: flex;flex-direction: column;">
+                        <label for="">*Nom scientifique</label>
+                        <input type="text" name="scientificName" class="input" id="scientificNameModify">
+                    </div>
+
+                    <div style="display: flex;flex-direction: column;">
+                        <label for="">*Catégorie</label>
+                        <select name="category" class="input" id="categoryPlantModify">
+                            <option value="">Choisir un categorie</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex;flex-direction: column;">
+                        <label for="">*exposition</label>
+                        <select name="exposition" class="input" id="expositionModify">
+                            <option value="">Choisir un exposition</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex;flex-direction: column;">
+                        <label for="">*watering</label>
+                        <select name="watering" class="input" id="wateringModify">
+                            <option value="">Choisir un watering</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex;flex-direction: column;">
+                        <label for="">*Quantité </label>
+                        <input type="number" step="1" name="quantity" class="input" id="quantityModify">
+                    </div>
+
+                    <div style="display: flex;flex-direction: column;">
+                        <label for="">*Prix unitaire (DH)</label>
+                        <input type="number" step="0.1" name="price" class="input" id="priceModify">
+                    </div>
+
+                    <div style="display: flex;flex-direction: column;">
+                        <label for="">*Image URL</label>
+                        <input type="text" name="image" class="input" id="imageModify">
+                    </div>
+                </div>
+            </section>
+            <section style="height: 200px;display: flex;justify-content: center;align-items: center;" id="imageDisplayModify">
+            </section>
+            <section>
+                <button class="buttonform " style="color: red;border:1px solid red;font-size: 15px;" id="annulerModification">anuller</button>
                 <button class="buttonform"
-                    style="color: white;border:1px solid aqua;font-size: 15px;background-color: #14532D;">modifier</button>
+                    style="color: white;border:1px solid aqua;font-size: 15px;background-color: #14532D;" id="SubmetModification">modifier</button>
             </section>
         </form>
     </div>
