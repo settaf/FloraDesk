@@ -409,7 +409,7 @@ let nameisvalid = false;
 let spanname = document.createElement('span');
 spanname.style = "color:red"
 namePlant.addEventListener('input', () => {
-    let regexName = /^[A-Za-z]{4,}$/;
+    let regexName = /^[A-Za-z ]{4,}$/;
     if (!regexName.test(namePlant.value)) {
         spanname.textContent = "entrer le nom plus de 3 characters"
         namePlant.parentElement.append(spanname)
@@ -425,7 +425,7 @@ let SCnameisvalid = false;
 let spannameSc = document.createElement('span');
 spannameSc.style = "color:red"
 scientificName.addEventListener('input', () => {
-    let regexScName = /^[A-Za-z]{4,}$/;
+    let regexScName = /^[A-Za-z ]{4,}$/;
     if (!regexScName.test(scientificName.value)) {
         spannameSc.textContent = "entrer le sientific nom plus de 3 characters"
         scientificName.parentElement.append(spannameSc)
@@ -667,43 +667,6 @@ imageModify.addEventListener('input', () => {
 
 // search && filter && sort
 
-// function SearchParNmaeOrCategory(tab) {
-
-
-//     SearchInput.addEventListener('input', () => {
-//         let filterTable = [];
-//         let value = SearchInput.value.toLowerCase();
-
-//         if (!(value.trim() == 0)) {
-//             tab.forEach(() => {
-
-
-//                 filterTable = tab.filter(item => item.name.toLowerCase().includes(value.trim()) || item.category.toLowerCase().includes(value.trim()) || item.scientificName.toLowerCase().includes(value.trim()))
-//             });
-//             console.log(filterTable)
-//             afficherCartes(filterTable);
-//         } else {
-//             afficherCartes(tab);
-//         }
-//     })
-
-// }
-
-// function selectParCategories(tab) {
-//     SelectionProduct.addEventListener('change', () => {
-//         let filterTable = [];
-//         let value = SelectionProduct.value.toLowerCase();
-//         if (value != "all categories") {
-//             tab.forEach(() => {
-//                 filterTable = tab.filter(item => item.category.toLowerCase().includes(value.trim()))
-//             })
-//             afficherCartes(filterTable);
-//         } else {
-//             afficherCartes(tab);
-//         }
-
-//     })
-// }
 
 function Sort(tab) {
     sorts.addEventListener('change', () => {
@@ -965,10 +928,11 @@ dateAffichage.textContent = now.toLocaleDateString("fr-FR", {
 
 
 
-
+//button reset searches
 resetFilters.addEventListener('click',()=>{
     SelectionProduct.value="All Categories";
     SearchInput.value="";
     afficherCartes(data);
     modifierLsInfosonpage(data);
 })
+

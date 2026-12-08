@@ -13,7 +13,7 @@ export function afficherCartes(tab) {
     cartContainer.innerHTML = "";
 
     tab.forEach(item => {
-        cartContainer.innerHTML += `<div style="min-width: 50px;max-width:300px ;background-color: white; border-radius: 10px;" class="border">
+        cartContainer.innerHTML += `<div style="min-width: 50px ;max-width:500px;background-color: white; border-radius: 10px;" class="border">
                     <div style="width: 100%;position:relative" >
                         <div style="width: 100%;height: 100%;">
                             <img src="${item.image}" alt="${item.name}" style="border-radius: 10px;height:200px;width:100%">
@@ -30,8 +30,8 @@ export function afficherCartes(tab) {
                             <strong>${item.price} DH</strong>       
                         </div>
                         <div class="display_flex_space_between">
-                            <p class="gray_color">Exposition</p>
                             <p class="gray_color">${item.exposition}</p>
+                            <p class="gray_color">${item.watering}</p>
                         </div>
                         <div class="display_flex_space_between">
                             <div class=" display_flex" style="height: 30px;padding: 5px; background-color: rgb(244, 238, 227);justify-content: center;border-radius: 20px;">${item.quantity} en stock</div>
@@ -114,13 +114,9 @@ export function addWhetherInfosAndConseilles(obj, param) {
 
     temperature.textContent = obj.temperature_2m + "°C";
 
-    pluie.textContent = obj.rain + " mm";
+    weatherStatus.textContent = weatherCodes[obj.weather_code].texte || "Status unknown";
 
-    weatherStatus.textContent =
-        weatherCodes[obj.weather_code]?.texte || "Status unknown";
-
-    weatherIcone.textContent =
-        weatherCodes[obj.weather_code]?.icone || "☀️";
+    weatherIcone.textContent = weatherCodes[obj.weather_code].icone || "☀️";
 
 
     conseilleMssg.textContent = "Conditions normales : entretien habituel";
@@ -128,41 +124,32 @@ export function addWhetherInfosAndConseilles(obj, param) {
     conseilleMssg.style.color = "black";
 
     if (obj.weather_code >= 95) {
-
-        conseilleMssg.textContent =
-            "Orage : protéger vos plantes et rester à l'abri";
-
+        conseilleMssg.textContent = "Orage : protéger vos plantes et rester à l'abri";
         conseilleMssg.style.color = "orange";
 
     }
     else if (obj.rain > 0) {
-
-        conseilleMssg.textContent =
-            "Risque de pluie : réduire l'arrosage extérieur";
-
+        conseilleMssg.textContent = "Risque de pluie : réduire l'arrosage extérieur"
         conseilleMssg.style.color = "gray";
 
     }
     else if (obj.wind_speed_10m > 40) {
 
-        conseilleMssg.textContent =
-            "Vent fort : protéger les plantes sensibles";
+        conseilleMssg.textContent = "Vent fort : protéger les plantes sensibles";
 
         conseilleMssg.style.color = "gray";
 
     }
     else if (obj.temperature_2m > 37) {
 
-        conseilleMssg.textContent =
-            "Forte chaleur : surveiller l'hydratation";
+        conseilleMssg.textContent = "Forte chaleur : surveiller l'hydratation";
 
         conseilleMssg.style.color = "orange";
 
     }
     else if (obj.temperature_2m < 5) {
 
-        conseilleMssg.textContent =
-            "Froid : protéger les plantes sensibles";
+        conseilleMssg.textContent = "Froid : protéger les plantes sensibles";
 
         conseilleMssg.style.color = "blue";
 
