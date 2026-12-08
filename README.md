@@ -12,7 +12,7 @@ L'objectif est de centraliser les informations essentielles dans une interface m
 
 ## 📸 Aperçu du projet
 
-![FloraDesk Dashboard](./assets/floradesk-dashboard.png)
+![FloraDesk Dashboard](http://127.0.0.1:5500/index.html)
 
 ---
 
